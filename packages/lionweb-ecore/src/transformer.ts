@@ -1,13 +1,13 @@
 import {
-    builtinPrimitives,
     Classifier,
     Concept,
     DataType,
     Enumeration,
     Interface,
-    isRef,
+    isResolvedReference,
     Language,
     LanguageFactory,
+    LionWebVersions,
     nameOf,
     nameSorted,
     PrimitiveType
@@ -31,10 +31,13 @@ export type TransformerOptions = Partial<{
 }>
 
 
+const lionWebVersion = LionWebVersions.v2023_1
+const { primitiveTypes } = lionWebVersion.builtinsFacade
+
 const eDataTypeToPrimitiveType: Record<string, PrimitiveType> = {
-    "EBoolean": builtinPrimitives.booleanDataType,
-    "EInt": builtinPrimitives.integerDataType,
-    "EString": builtinPrimitives.stringDataType
+    "EBoolean": primitiveTypes.booleanDataType,
+    "EInt": primitiveTypes.integerDataType,
+    "EString": primitiveTypes.stringDataType
 }
 
 
@@ -179,7 +182,7 @@ export const asLionWebLanguage = (ePackage: EPackage, languageVersion: string, o
         const classifier = options?.rectifyMultipleInheritance ? interfaceFor(eClass) : directClassifierFor(eClass)
 
         const dataTypeFor = ({id: sourceId, eType}: EAttribute): DataType => {
-            if (isRef(eType)) {
+            if (isResolvedReference(eType)) {
                 if (isEEnum(eType)) {
                     return enumerationsBySourceId[eType.id]
                 }
@@ -195,11 +198,11 @@ export const asLionWebLanguage = (ePackage: EPackage, languageVersion: string, o
                         return type
                     }
                     log(LogLevel.error, `can’t map Ecore data type ${eType.name} (as eType of the EAttribute with source ID "${sourceId}") to a LionWeb primitive type — substituting string type to avoid problems downstream`)
-                    return builtinPrimitives.stringDataType
+                    return primitiveTypes.stringDataType
                 }
             }
             log(LogLevel.error, `eType reference of EAttribute with source ID "${sourceId}" is not resolved — substituting string type to avoid problems downstream`)
-            return builtinPrimitives.stringDataType
+            return primitiveTypes.stringDataType
         }
 
         // 3. instantiate and hook up features
@@ -239,7 +242,7 @@ export const asLionWebLanguage = (ePackage: EPackage, languageVersion: string, o
                     link.isMultiple()
                     // TODO  probably put an annotation on this if upperBound > 1
                 }
-                if (isRef(eType)) {
+                if (isResolvedReference(eType)) {
                     link.ofType(directClassifierFor(eType as EClass))
                 }
                 return

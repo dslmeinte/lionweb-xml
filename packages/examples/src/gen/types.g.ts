@@ -7,58 +7,44 @@
  */
 
 
-import {
-    Classifier,
-    EnumerationLiteral,
-    Language,
-    PrimitiveType
-} from "@lionweb/core";
+import * as $lwClassCore from "@lionweb/class-core";
+import * as $lwCore from "@lionweb/core";
+import * as $lwJson from "@lionweb/json";
 
-import {
-    LionWebId
-} from "@lionweb/json";
+export class typesBase implements $lwClassCore.ILanguageBase {
 
-import {
-    DeltaReceiver,
-    ILanguageBase,
-    NodeBaseFactory
-} from "@lionweb/class-core";
-
-
-export class typesBase implements ILanguageBase {
-
-    private readonly _language: Language = new Language("types", "1", "types", "types");
-    get language(): Language {
+    private readonly _language: $lwCore.Language = new $lwCore.Language("types", "1", "types", "types");
+    get language(): $lwCore.Language {
         this.ensureWiredUp();
         return this._language;
     }
 
-    public readonly _Boolean = new PrimitiveType(this._language, "Boolean", "types-Boolean", "types-Boolean");
-    get Boolean(): PrimitiveType {
+    public readonly _Boolean = new $lwCore.PrimitiveType(this._language, "Boolean", "types-Boolean", "types-Boolean");
+    get Boolean(): $lwCore.PrimitiveType {
         this.ensureWiredUp();
         return this._Boolean;
     }
 
-    public readonly _Integer = new PrimitiveType(this._language, "Integer", "types-Integer", "types-Integer");
-    get Integer(): PrimitiveType {
+    public readonly _Integer = new $lwCore.PrimitiveType(this._language, "Integer", "types-Integer", "types-Integer");
+    get Integer(): $lwCore.PrimitiveType {
         this.ensureWiredUp();
         return this._Integer;
     }
 
-    public readonly _Real = new PrimitiveType(this._language, "Real", "types-Real", "types-Real");
-    get Real(): PrimitiveType {
+    public readonly _Real = new $lwCore.PrimitiveType(this._language, "Real", "types-Real", "types-Real");
+    get Real(): $lwCore.PrimitiveType {
         this.ensureWiredUp();
         return this._Real;
     }
 
-    public readonly _String = new PrimitiveType(this._language, "String", "types-String", "types-String");
-    get String(): PrimitiveType {
+    public readonly _String = new $lwCore.PrimitiveType(this._language, "String", "types-String", "types-String");
+    get String(): $lwCore.PrimitiveType {
         this.ensureWiredUp();
         return this._String;
     }
 
-    public readonly _UnlimitedNatural = new PrimitiveType(this._language, "UnlimitedNatural", "types-UnlimitedNatural", "types-UnlimitedNatural");
-    get UnlimitedNatural(): PrimitiveType {
+    public readonly _UnlimitedNatural = new $lwCore.PrimitiveType(this._language, "UnlimitedNatural", "types-UnlimitedNatural", "types-UnlimitedNatural");
+    get UnlimitedNatural(): $lwCore.PrimitiveType {
         this.ensureWiredUp();
         return this._UnlimitedNatural;
     }
@@ -72,14 +58,14 @@ export class typesBase implements ILanguageBase {
         this._wiredUp = true;
     }
 
-    factory(_receiveDelta?: DeltaReceiver): NodeBaseFactory {
-        return (classifier: Classifier, _id: LionWebId) => {
+    factory(_receiveDelta?: $lwClassCore.DeltaReceiver): $lwClassCore.NodeBaseFactory {
+        return (classifier: $lwCore.Classifier, _id: $lwJson.LionWebId) => {
             const {language} = classifier;
             throw new Error(`can't instantiate ${classifier.name} (key=${classifier.key}): classifier is not known in language ${language.name} (key=${language.key}, version=${language.version})`);
         }
     }
 
-    enumLiteralFrom<EnumType>(enumerationLiteral: EnumerationLiteral): EnumType {
+    enumLiteralFrom<EnumType>(enumerationLiteral: $lwCore.EnumerationLiteral): EnumType {
         const {enumeration} = enumerationLiteral;
         const {language} = enumeration;
         throw new Error(`enumeration with key ${enumeration.key} is not known in language ${language.name} (key=${language.key}, version=${language.version})`);

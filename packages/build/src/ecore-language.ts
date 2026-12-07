@@ -1,15 +1,17 @@
 import { generateLanguage } from "@lionweb/class-core-generator"
-import { builtinClassifiers, builtinPrimitives, LanguageFactory } from "@lionweb/core"
+import { LanguageFactory, LionWebVersions } from "@lionweb/core"
 import { concatenator } from "@lionweb/ts-utils"
 import { generatePlantUmlForLanguage, languageAsText } from "@lionweb/utilities"
-import { writeFileSync } from "fs"
-import { join } from "path"
+import { writeFileSync } from "node:fs"
+import { join } from "node:path"
 
 const factory = new LanguageFactory("Ecore", "1", concatenator("-"), concatenator("-"))
 const { language } = factory
 
-const { inamed } = builtinClassifiers
-const { booleanDataType, integerDataType, stringDataType } = builtinPrimitives
+const lionWebVersion = LionWebVersions.v2023_1
+const { builtinsFacade } = lionWebVersion
+const { inamed } = builtinsFacade.classifiers
+const { booleanDataType, integerDataType, stringDataType } = builtinsFacade.primitiveTypes
 
 
 // build up hierarchy in order of EcoreHierarchy.gif:
@@ -82,6 +84,6 @@ export const generateEcoreArtifacts = () => {
     const ecorePath = join("artifacts", "ecore")
     writeFileSync(join(ecorePath, "Ecore.language.txt"), languageAsText(language))
     writeFileSync(join(ecorePath, "Ecore.language.puml"), generatePlantUmlForLanguage(language))
-    generateLanguage(language, "../lionweb-ecore/src/gen")
+    generateLanguage(language, "../lionweb-ecore/src/gen", LionWebVersions.v2023_1, { semicolons: false })
 }
 

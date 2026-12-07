@@ -10,7 +10,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "iD"
                 EReference (id: id-6)
@@ -18,7 +18,7 @@ EPackage (id: id-1)
                     lowerBound = 1
                     upperBound = <not set>
                     eType -> EDataType
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAttributeType"
             eSuperTypes -> EStructuralFeature
@@ -29,7 +29,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-4)
                             key = "constraints"
                             value = "ConsistentTransient"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EAttribute"
@@ -41,7 +41,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "source"
                 EReference (id: id-11)
@@ -49,7 +49,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EStringToStringMapEntry
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "details"
                 EReference (id: id-12)
@@ -57,7 +57,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EModelElement
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eModelElement"
                 EReference (id: id-13)
@@ -65,7 +65,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EObject
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "contents"
                 EReference (id: id-14)
@@ -73,7 +73,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EObject
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "references"
             eSuperTypes -> EModelElement
@@ -84,7 +84,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-9)
                             key = "constraints"
                             value = "WellFormed WellFormedSourceURI"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EAnnotation"
@@ -96,14 +96,14 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "abstract"
                 EAttribute (id: id-19)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "interface"
                 EReference (id: id-20)
@@ -121,7 +121,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-23)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "eSuperTypes"
@@ -130,7 +130,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EOperation
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eOperations"
                 EReference (id: id-25)
@@ -138,7 +138,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EAttribute
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllAttributes"
                 EReference (id: id-26)
@@ -146,7 +146,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EReference
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllReferences"
                 EReference (id: id-27)
@@ -154,7 +154,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EReference
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eReferences"
                 EReference (id: id-28)
@@ -162,7 +162,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EAttribute
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAttributes"
                 EReference (id: id-29)
@@ -170,7 +170,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EReference
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllContainments"
                 EReference (id: id-30)
@@ -178,7 +178,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EOperation
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllOperations"
                 EReference (id: id-31)
@@ -186,7 +186,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EStructuralFeature
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllStructuralFeatures"
                 EReference (id: id-32)
@@ -194,7 +194,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EClass
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllSuperTypes"
                 EReference (id: id-33)
@@ -202,7 +202,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EAttribute
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eIDAttribute"
                 EReference (id: id-34)
@@ -210,7 +210,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EStructuralFeature
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eStructuralFeatures"
                 EReference (id: id-35)
@@ -228,7 +228,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-38)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "eGenericSuperTypes"
@@ -237,7 +237,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EGenericType
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAllGenericSuperTypes"
             eSuperTypes -> EClassifier
@@ -248,7 +248,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-17)
                             key = "constraints"
                             value = "InterfaceIsAbstract AtMostOneID UniqueFeatureNames UniqueOperationSignatures NoCircularSuperTypes WellFormedMapEntryClass ConsistentSuperTypes DisjointFeatureAndOperationSignatures"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EClass"
@@ -270,22 +270,22 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-46)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "instanceClassName"
                 EAttribute (id: id-47)
                     lowerBound = <not set>
                     upperBound = <not set>
-                    eType -> <none>
-                    eAnnotations: <nothing>
+                    eType -> <not set>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "instanceClass"
                 EAttribute (id: id-48)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EJavaObject
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "defaultValue"
                 EAttribute (id: id-49)
@@ -302,7 +302,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-52)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "instanceTypeName"
@@ -311,7 +311,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EPackage
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "ePackage"
                 EReference (id: id-54)
@@ -319,7 +319,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> ETypeParameter
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eTypeParameters"
             eSuperTypes -> ENamedElement
@@ -330,7 +330,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-42)
                             key = "constraints"
                             value = "WellFormedInstanceTypeName UniqueTypeParameterNames"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EClassifier"
@@ -342,11 +342,11 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "serializable"
             eSuperTypes -> EClassifier
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EDataType"
         EClass (id: id-57)
@@ -358,7 +358,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EEnumLiteral
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eLiterals"
             eSuperTypes -> EDataType
@@ -369,7 +369,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-59)
                             key = "constraints"
                             value = "UniqueEnumeratorNames UniqueEnumeratorLiterals"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EEnum"
@@ -381,21 +381,21 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EInt
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "value"
                 EAttribute (id: id-63)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EEnumerator
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "instance"
                 EAttribute (id: id-64)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "literal"
                 EReference (id: id-65)
@@ -403,11 +403,11 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EEnum
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eEnum"
             eSuperTypes -> ENamedElement
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EEnumLiteral"
         EClass (id: id-66)
@@ -419,11 +419,11 @@ EPackage (id: id-1)
                     lowerBound = 1
                     upperBound = <not set>
                     eType -> EPackage
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "ePackage"
             eSuperTypes -> EModelElement
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EFactory"
         EClass (id: id-68)
@@ -435,11 +435,11 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EAnnotation
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eAnnotations"
             eSuperTypes -> <none>
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EModelElement"
         EClass (id: id-70)
@@ -450,7 +450,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "name"
             eSuperTypes -> EModelElement
@@ -461,16 +461,16 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-72)
                             key = "constraints"
                             value = "WellFormedName"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "ENamedElement"
         EClass (id: id-74)
             abstract = false
             interface = false
-            eStructuralFeatures: <nothing>
+            eStructuralFeatures: <none>
             eSuperTypes -> <none>
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EObject"
         EClass (id: id-75)
@@ -482,7 +482,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EClass
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eContainingClass"
                 EReference (id: id-79)
@@ -490,7 +490,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> ETypeParameter
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eTypeParameters"
                 EReference (id: id-80)
@@ -498,7 +498,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EParameter
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eParameters"
                 EReference (id: id-81)
@@ -516,7 +516,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-84)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "eExceptions"
@@ -535,7 +535,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-88)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "eGenericExceptions"
@@ -547,7 +547,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-77)
                             key = "constraints"
                             value = "UniqueParameterNames UniqueTypeParameterNames NoRepeatingVoid"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EOperation"
@@ -559,14 +559,14 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "nsURI"
                 EAttribute (id: id-93)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "nsPrefix"
                 EReference (id: id-94)
@@ -574,7 +574,7 @@ EPackage (id: id-1)
                     lowerBound = 1
                     upperBound = <not set>
                     eType -> EFactory
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eFactoryInstance"
                 EReference (id: id-95)
@@ -582,7 +582,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EClassifier
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eClassifiers"
                 EReference (id: id-96)
@@ -590,7 +590,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EPackage
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eSubpackages"
                 EReference (id: id-97)
@@ -598,7 +598,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EPackage
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eSuperPackage"
             eSuperTypes -> ENamedElement
@@ -609,7 +609,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-91)
                             key = "constraints"
                             value = "WellFormedNsURI WellFormedNsPrefix UniqueSubpackageNames UniqueClassifierNames UniqueNsURIs"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EPackage"
@@ -622,11 +622,11 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EOperation
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eOperation"
             eSuperTypes -> ETypedElement
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EParameter"
         EClass (id: id-100)
@@ -637,21 +637,21 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "containment"
                 EAttribute (id: id-104)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "container"
                 EAttribute (id: id-105)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "resolveProxies"
                 EReference (id: id-106)
@@ -659,7 +659,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EReference
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eOpposite"
                 EReference (id: id-107)
@@ -667,7 +667,7 @@ EPackage (id: id-1)
                     lowerBound = 1
                     upperBound = <not set>
                     eType -> EClass
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eReferenceType"
                 EReference (id: id-108)
@@ -675,7 +675,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EAttribute
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eKeys"
             eSuperTypes -> EStructuralFeature
@@ -686,7 +686,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-102)
                             key = "constraints"
                             value = "ConsistentOpposite SingleContainer ConsistentKeys ConsistentUnique ConsistentContainer"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EReference"
@@ -698,49 +698,49 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "changeable"
                 EAttribute (id: id-113)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "volatile"
                 EAttribute (id: id-114)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "transient"
                 EAttribute (id: id-115)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "defaultValueLiteral"
                 EAttribute (id: id-116)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EJavaObject
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "defaultValue"
                 EAttribute (id: id-117)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "unsettable"
                 EAttribute (id: id-118)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "derived"
                 EReference (id: id-119)
@@ -748,7 +748,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EClass
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eContainingClass"
             eSuperTypes -> ETypedElement
@@ -759,7 +759,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-111)
                             key = "constraints"
                             value = "ValidDefaultValueLiteral"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EStructuralFeature"
@@ -771,42 +771,42 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "ordered"
                 EAttribute (id: id-124)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "unique"
                 EAttribute (id: id-125)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EInt
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "lowerBound"
                 EAttribute (id: id-126)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EInt
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "upperBound"
                 EAttribute (id: id-127)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "many"
                 EAttribute (id: id-128)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EBoolean
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "required"
                 EReference (id: id-129)
@@ -824,7 +824,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-132)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "eType"
@@ -843,7 +843,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-136)
                                     key = "suppressedUnsetVisibility"
                                     value = "true"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "eGenericType"
@@ -855,7 +855,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-122)
                             key = "constraints"
                             value = "ValidLowerBound ValidUpperBound ConsistentBounds ValidType"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "ETypedElement"
@@ -867,7 +867,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-139)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#decimal"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EBigDecimal"
@@ -879,7 +879,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-142)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#integer"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EBigInteger"
@@ -891,7 +891,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-145)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#boolean"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EBoolean"
@@ -906,7 +906,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-149)
                             key = "name"
                             value = "EBoolean:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EBooleanObject"
@@ -918,7 +918,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-152)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#byte"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EByte"
@@ -930,7 +930,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-155)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#hexBinary"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EByteArray"
@@ -945,12 +945,12 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-159)
                             key = "name"
                             value = "EByte:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EByteObject"
         EDataType (id: id-160)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EChar"
         EDataType (id: id-161)
@@ -964,16 +964,16 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-164)
                             key = "name"
                             value = "EChar:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "ECharacterObject"
         EDataType (id: id-165)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EDate"
         EDataType (id: id-166)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EDiagnosticChain"
         EDataType (id: id-167)
@@ -984,7 +984,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-169)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#double"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EDouble"
@@ -999,24 +999,24 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-173)
                             key = "name"
                             value = "EDouble:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EDoubleObject"
         EDataType (id: id-174)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EEList"
         EDataType (id: id-175)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EEnumerator"
         EDataType (id: id-176)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EFeatureMap"
         EDataType (id: id-177)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EFeatureMapEntry"
         EDataType (id: id-178)
@@ -1027,7 +1027,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-180)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#float"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EFloat"
@@ -1042,7 +1042,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-184)
                             key = "name"
                             value = "EFloat:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EFloatObject"
@@ -1054,7 +1054,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-187)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#int"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EInt"
@@ -1069,16 +1069,16 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-191)
                             key = "name"
                             value = "EInt:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EIntegerObject"
         EDataType (id: id-192)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EJavaClass"
         EDataType (id: id-193)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EJavaObject"
         EDataType (id: id-194)
@@ -1089,7 +1089,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-196)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#long"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "ELong"
@@ -1104,20 +1104,20 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-200)
                             key = "name"
                             value = "ELong:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "ELongObject"
         EDataType (id: id-201)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EMap"
         EDataType (id: id-202)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EResource"
         EDataType (id: id-203)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EResourceSet"
         EDataType (id: id-204)
@@ -1128,7 +1128,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-206)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#short"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EShort"
@@ -1143,7 +1143,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-210)
                             key = "name"
                             value = "EShort:Object"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EShortObject"
@@ -1155,7 +1155,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-213)
                             key = "baseType"
                             value = "http://www.w3.org/2001/XMLSchema#string"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EString"
@@ -1167,22 +1167,22 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "key"
                 EAttribute (id: id-216)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EString
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "value"
             eSuperTypes -> <none>
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EStringToStringMapEntry"
         EDataType (id: id-217)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "ETreeIterator"
         EClass (id: id-218)
@@ -1194,7 +1194,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EGenericType
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eUpperBound"
                 EReference (id: id-222)
@@ -1202,7 +1202,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EGenericType
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eTypeArguments"
                 EReference (id: id-223)
@@ -1210,7 +1210,7 @@ EPackage (id: id-1)
                     lowerBound = 1
                     upperBound = <not set>
                     eType -> EClassifier
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eRawType"
                 EReference (id: id-224)
@@ -1218,7 +1218,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EGenericType
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eLowerBound"
                 EReference (id: id-225)
@@ -1226,7 +1226,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> ETypeParameter
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eTypeParameter"
                 EReference (id: id-226)
@@ -1234,7 +1234,7 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = <not set>
                     eType -> EClassifier
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eClassifier"
             eSuperTypes -> <none>
@@ -1245,7 +1245,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-220)
                             key = "constraints"
                             value = "ConsistentType ConsistentBounds ConsistentArguments"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = <not set>
             name = "EGenericType"
@@ -1258,18 +1258,18 @@ EPackage (id: id-1)
                     lowerBound = <not set>
                     upperBound = -1
                     eType -> EGenericType
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                     name = "eBounds"
             eSuperTypes -> ENamedElement
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "ETypeParameter"
         EDataType (id: id-229)
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
             name = "EInvocationTargetException"
-    eSubPackages: <nothing>
-    eAnnotations: <nothing>
+    eSubPackages: <none>
+    eAnnotations: <none>
     idXmi = <not set>
     name = "ecore"

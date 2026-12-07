@@ -17,7 +17,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-9)
                                     key = "uuid"
                                     value = "_-YzLUMSREDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfS5R9KEeeOINGRvT6ccg"
                     name = "name"
@@ -32,7 +32,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-12)
                                     key = "uuid"
                                     value = "_EhSzkMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfS6R9KEeeOINGRvT6ccg"
                     name = "age"
@@ -44,7 +44,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-6)
                             key = "uuid"
                             value = "_44WagMSREDSrHKQOAiwNVw"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = "_cPfS4h9KEeeOINGRvT6ccg"
             name = "Employee"
@@ -63,7 +63,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-20)
                                     key = "uuid"
                                     value = "__hNk4MSREDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfS8B9KEeeOINGRvT6ccg"
                     name = "name"
@@ -78,7 +78,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-23)
                                     key = "uuid"
                                     value = "_HKdOMMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfS9B9KEeeOINGRvT6ccg"
                     name = "address"
@@ -94,7 +94,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-26)
                                     key = "uuid"
                                     value = "_az22sMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfS-B9KEeeOINGRvT6ccg"
                     name = "employees"
@@ -110,7 +110,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-29)
                                     key = "uuid"
                                     value = "_dwGlYMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfS_B9KEeeOINGRvT6ccg"
                     name = "writers"
@@ -126,7 +126,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-32)
                                     key = "uuid"
                                     value = "_ejBQEMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTAB9KEeeOINGRvT6ccg"
                     name = "books"
@@ -138,7 +138,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-15)
                             key = "documentation"
                             value = "Top-level object for library management."
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
                 EAnnotation (id: id-16)
                     source = "genmymodel"
@@ -146,7 +146,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-17)
                             key = "uuid"
                             value = "_5AMH4MSREDSrHKQOAiwNVw"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = "_cPfS7R9KEeeOINGRvT6ccg"
             name = "Library"
@@ -165,7 +165,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-38)
                                     key = "uuid"
                                     value = "_AclA8MSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTBx9KEeeOINGRvT6ccg"
                     name = "name"
@@ -181,7 +181,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-41)
                                     key = "uuid"
                                     value = "_nf2BIMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTCx9KEeeOINGRvT6ccg"
                     name = "books"
@@ -193,7 +193,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-35)
                             key = "uuid"
                             value = "_5IlO4MSREDSrHKQOAiwNVw"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = "_cPfTBB9KEeeOINGRvT6ccg"
             name = "Writer"
@@ -212,7 +212,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-47)
                                     key = "uuid"
                                     value = "_BvbI4MSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTEh9KEeeOINGRvT6ccg"
                     name = "title"
@@ -227,7 +227,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-50)
                                     key = "uuid"
                                     value = "_L34moMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTFh9KEeeOINGRvT6ccg"
                     name = "pages"
@@ -242,7 +242,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-53)
                                     key = "uuid"
                                     value = "_NP3GMMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTGh9KEeeOINGRvT6ccg"
                     name = "category"
@@ -258,7 +258,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-56)
                                     key = "uuid"
                                     value = "_nIIrwMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = "_cPfTHh9KEeeOINGRvT6ccg"
                     name = "authors"
@@ -270,7 +270,7 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-44)
                             key = "uuid"
                             value = "_5P0fUMSREDSrHKQOAiwNVw"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = "_cPfTDx9KEeeOINGRvT6ccg"
             name = "Book"
@@ -285,7 +285,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-62)
                                     key = "uuid"
                                     value = "_PV6MsMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "ScienceFiction"
@@ -298,7 +298,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-65)
                                     key = "uuid"
                                     value = "_PcofwMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "Biographie"
@@ -311,7 +311,7 @@ EPackage (id: id-1)
                                 EStringToStringMapEntry (id: id-68)
                                     key = "uuid"
                                     value = "_PiIDwMSSEDSrHKQOAiwNVw"
-                            eAnnotations: <nothing>
+                            eAnnotations: <none>
                             idXmi = <not set>
                     idXmi = <not set>
                     name = "Mistery"
@@ -322,11 +322,11 @@ EPackage (id: id-1)
                         EStringToStringMapEntry (id: id-59)
                             key = "uuid"
                             value = "_OL1mQMSSEDSrHKQOAiwNVw"
-                    eAnnotations: <nothing>
+                    eAnnotations: <none>
                     idXmi = <not set>
             idXmi = "_cPfTIh9KEeeOINGRvT6ccg"
             name = "BookCategory"
-    eSubPackages: <nothing>
+    eSubPackages: <none>
     eAnnotations:
         EAnnotation (id: id-2)
             source = "genmymodel"
@@ -334,7 +334,7 @@ EPackage (id: id-1)
                 EStringToStringMapEntry (id: id-3)
                     key = "uuid"
                     value = "_sVHYgKGcEeawbN_F_HFDxg"
-            eAnnotations: <nothing>
+            eAnnotations: <none>
             idXmi = <not set>
     idXmi = "_cPTssB9KEeeOINGRvT6ccg"
     name = "library"

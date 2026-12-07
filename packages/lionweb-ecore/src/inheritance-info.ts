@@ -1,4 +1,4 @@
-import { isRef, nameOf, nameSorted } from "@lionweb/core"
+import { isResolvedReference, nameOf, nameSorted } from "@lionweb/core"
 import { EClass, EPackage } from "./gen/ecore.g.js"
 import { isEClass } from "./functions.js"
 import { log, LogLevel } from "./logging.js"
@@ -22,7 +22,7 @@ export const inheritanceInfosFor = (ePackage: EPackage): InheritanceInfo[] =>
     ePackage.eClassifiers
         .filter(isEClass)
         .map((eClass) => {
-            const referencedSuperTypes = eClass.eSuperTypes.filter(isRef)
+            const referencedSuperTypes = eClass.eSuperTypes.filter(isResolvedReference)
             const interfaceSuperTypes = referencedSuperTypes.filter((eSuperType) => eSuperType.interface) as EClass[]
             const nonInterfaceSuperTypes = referencedSuperTypes.filter((eSuperType) => !eSuperType.interface) as EClass[]
             const hasMultipleInheritance = !eClass.interface && nonInterfaceSuperTypes.length > 1

@@ -7,563 +7,539 @@
  */
 
 
-import {
-    Classifier,
-    Concept,
-    Containment,
-    EnumerationLiteral,
-    Language,
-    Property
-} from "@lionweb/core";
+import * as $lwClassCore from "@lionweb/class-core";
+import * as $lwCore from "@lionweb/core";
+import * as $lwJson from "@lionweb/json";
 
-import {
-    LionWebId
-} from "@lionweb/json";
+export class ecoreBase implements $lwClassCore.ILanguageBase {
 
-import {
-    ContainmentValueManager,
-    DeltaReceiver,
-    ILanguageBase,
-    INodeBase,
-    LionCore_builtinsBase,
-    NodeBase,
-    NodeBaseFactory,
-    Parentage,
-    PropertyValueManager,
-    RequiredMultiContainmentValueManager,
-    RequiredPropertyValueManager
-} from "@lionweb/class-core";
-
-
-export class ecoreBase implements ILanguageBase {
-
-    private readonly _language: Language = new Language("ecore", "1", "ecore", "ecore");
-    get language(): Language {
+    private readonly _language: $lwCore.Language = new $lwCore.Language("ecore", "1", "ecore", "ecore");
+    get language(): $lwCore.Language {
         this.ensureWiredUp();
         return this._language;
     }
 
-    public readonly _EAnnotation = new Concept(this._language, "EAnnotation", "ecore-EAnnotation", "ecore-EAnnotation", false);
-    get EAnnotation(): Concept {
+    public readonly _EAnnotation = new $lwCore.Concept(this._language, "EAnnotation", "ecore-EAnnotation", "ecore-EAnnotation", $lwCore.ConceptModifier.concrete);
+    get EAnnotation(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EAnnotation;
     }
-    private readonly _EAnnotation_source = new Property(this._EAnnotation, "source", "ecore-EAnnotation-source", "ecore-EAnnotation-source");
-    get EAnnotation_source(): Property {
+    private readonly _EAnnotation_source = new $lwCore.Property(this._EAnnotation, "source", "ecore-EAnnotation-source", "ecore-EAnnotation-source");
+    get EAnnotation_source(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EAnnotation_source;
     }
-    private readonly _EAnnotation_details = new Containment(this._EAnnotation, "details", "ecore-EAnnotation-details", "ecore-EAnnotation-details").isMultiple();
-    get EAnnotation_details(): Containment {
+    private readonly _EAnnotation_details = new $lwCore.Containment(this._EAnnotation, "details", "ecore-EAnnotation-details", "ecore-EAnnotation-details").isMultiple();
+    get EAnnotation_details(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EAnnotation_details;
     }
-    private readonly _EAnnotation_eModelElement = new Containment(this._EAnnotation, "eModelElement", "ecore-EAnnotation-eModelElement", "ecore-EAnnotation-eModelElement").isMultiple();
-    get EAnnotation_eModelElement(): Containment {
+    private readonly _EAnnotation_eModelElement = new $lwCore.Containment(this._EAnnotation, "eModelElement", "ecore-EAnnotation-eModelElement", "ecore-EAnnotation-eModelElement").isMultiple();
+    get EAnnotation_eModelElement(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EAnnotation_eModelElement;
     }
-    private readonly _EAnnotation_contents = new Containment(this._EAnnotation, "contents", "ecore-EAnnotation-contents", "ecore-EAnnotation-contents").isMultiple();
-    get EAnnotation_contents(): Containment {
+    private readonly _EAnnotation_contents = new $lwCore.Containment(this._EAnnotation, "contents", "ecore-EAnnotation-contents", "ecore-EAnnotation-contents").isMultiple();
+    get EAnnotation_contents(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EAnnotation_contents;
     }
-    private readonly _EAnnotation_references = new Containment(this._EAnnotation, "references", "ecore-EAnnotation-references", "ecore-EAnnotation-references").isMultiple();
-    get EAnnotation_references(): Containment {
+    private readonly _EAnnotation_references = new $lwCore.Containment(this._EAnnotation, "references", "ecore-EAnnotation-references", "ecore-EAnnotation-references").isMultiple();
+    get EAnnotation_references(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EAnnotation_references;
     }
 
-    public readonly _EAttribute = new Concept(this._language, "EAttribute", "ecore-EAttribute", "ecore-EAttribute", false);
-    get EAttribute(): Concept {
+    public readonly _EAttribute = new $lwCore.Concept(this._language, "EAttribute", "ecore-EAttribute", "ecore-EAttribute", $lwCore.ConceptModifier.concrete);
+    get EAttribute(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EAttribute;
     }
-    private readonly _EAttribute_iD = new Property(this._EAttribute, "iD", "ecore-EAttribute-iD", "ecore-EAttribute-iD");
-    get EAttribute_iD(): Property {
+    private readonly _EAttribute_iD = new $lwCore.Property(this._EAttribute, "iD", "ecore-EAttribute-iD", "ecore-EAttribute-iD");
+    get EAttribute_iD(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EAttribute_iD;
     }
-    private readonly _EAttribute_eAttributeType = new Containment(this._EAttribute, "eAttributeType", "ecore-EAttribute-eAttributeType", "ecore-EAttribute-eAttributeType").isMultiple();
-    get EAttribute_eAttributeType(): Containment {
+    private readonly _EAttribute_eAttributeType = new $lwCore.Containment(this._EAttribute, "eAttributeType", "ecore-EAttribute-eAttributeType", "ecore-EAttribute-eAttributeType").isMultiple();
+    get EAttribute_eAttributeType(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EAttribute_eAttributeType;
     }
 
-    public readonly _EClass = new Concept(this._language, "EClass", "ecore-EClass", "ecore-EClass", false);
-    get EClass(): Concept {
+    public readonly _EClass = new $lwCore.Concept(this._language, "EClass", "ecore-EClass", "ecore-EClass", $lwCore.ConceptModifier.concrete);
+    get EClass(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EClass;
     }
-    private readonly _EClass_abstract = new Property(this._EClass, "abstract", "ecore-EClass-abstract", "ecore-EClass-abstract");
-    get EClass_abstract(): Property {
+    private readonly _EClass_abstract = new $lwCore.Property(this._EClass, "abstract", "ecore-EClass-abstract", "ecore-EClass-abstract");
+    get EClass_abstract(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EClass_abstract;
     }
-    private readonly _EClass_interface = new Property(this._EClass, "interface", "ecore-EClass-interface", "ecore-EClass-interface");
-    get EClass_interface(): Property {
+    private readonly _EClass_interface = new $lwCore.Property(this._EClass, "interface", "ecore-EClass-interface", "ecore-EClass-interface");
+    get EClass_interface(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EClass_interface;
     }
-    private readonly _EClass_eSuperTypes = new Containment(this._EClass, "eSuperTypes", "ecore-EClass-eSuperTypes", "ecore-EClass-eSuperTypes").isMultiple();
-    get EClass_eSuperTypes(): Containment {
+    private readonly _EClass_eSuperTypes = new $lwCore.Containment(this._EClass, "eSuperTypes", "ecore-EClass-eSuperTypes", "ecore-EClass-eSuperTypes").isMultiple();
+    get EClass_eSuperTypes(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eSuperTypes;
     }
-    private readonly _EClass_eOperations = new Containment(this._EClass, "eOperations", "ecore-EClass-eOperations", "ecore-EClass-eOperations").isMultiple();
-    get EClass_eOperations(): Containment {
+    private readonly _EClass_eOperations = new $lwCore.Containment(this._EClass, "eOperations", "ecore-EClass-eOperations", "ecore-EClass-eOperations").isMultiple();
+    get EClass_eOperations(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eOperations;
     }
-    private readonly _EClass_eAllAttributes = new Containment(this._EClass, "eAllAttributes", "ecore-EClass-eAllAttributes", "ecore-EClass-eAllAttributes").isMultiple();
-    get EClass_eAllAttributes(): Containment {
+    private readonly _EClass_eAllAttributes = new $lwCore.Containment(this._EClass, "eAllAttributes", "ecore-EClass-eAllAttributes", "ecore-EClass-eAllAttributes").isMultiple();
+    get EClass_eAllAttributes(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllAttributes;
     }
-    private readonly _EClass_eAllReferences = new Containment(this._EClass, "eAllReferences", "ecore-EClass-eAllReferences", "ecore-EClass-eAllReferences").isMultiple();
-    get EClass_eAllReferences(): Containment {
+    private readonly _EClass_eAllReferences = new $lwCore.Containment(this._EClass, "eAllReferences", "ecore-EClass-eAllReferences", "ecore-EClass-eAllReferences").isMultiple();
+    get EClass_eAllReferences(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllReferences;
     }
-    private readonly _EClass_eReferences = new Containment(this._EClass, "eReferences", "ecore-EClass-eReferences", "ecore-EClass-eReferences").isMultiple();
-    get EClass_eReferences(): Containment {
+    private readonly _EClass_eReferences = new $lwCore.Containment(this._EClass, "eReferences", "ecore-EClass-eReferences", "ecore-EClass-eReferences").isMultiple();
+    get EClass_eReferences(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eReferences;
     }
-    private readonly _EClass_eAttributes = new Containment(this._EClass, "eAttributes", "ecore-EClass-eAttributes", "ecore-EClass-eAttributes").isMultiple();
-    get EClass_eAttributes(): Containment {
+    private readonly _EClass_eAttributes = new $lwCore.Containment(this._EClass, "eAttributes", "ecore-EClass-eAttributes", "ecore-EClass-eAttributes").isMultiple();
+    get EClass_eAttributes(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAttributes;
     }
-    private readonly _EClass_eAllContainments = new Containment(this._EClass, "eAllContainments", "ecore-EClass-eAllContainments", "ecore-EClass-eAllContainments").isMultiple();
-    get EClass_eAllContainments(): Containment {
+    private readonly _EClass_eAllContainments = new $lwCore.Containment(this._EClass, "eAllContainments", "ecore-EClass-eAllContainments", "ecore-EClass-eAllContainments").isMultiple();
+    get EClass_eAllContainments(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllContainments;
     }
-    private readonly _EClass_eAllOperations = new Containment(this._EClass, "eAllOperations", "ecore-EClass-eAllOperations", "ecore-EClass-eAllOperations").isMultiple();
-    get EClass_eAllOperations(): Containment {
+    private readonly _EClass_eAllOperations = new $lwCore.Containment(this._EClass, "eAllOperations", "ecore-EClass-eAllOperations", "ecore-EClass-eAllOperations").isMultiple();
+    get EClass_eAllOperations(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllOperations;
     }
-    private readonly _EClass_eAllStructuralFeatures = new Containment(this._EClass, "eAllStructuralFeatures", "ecore-EClass-eAllStructuralFeatures", "ecore-EClass-eAllStructuralFeatures").isMultiple();
-    get EClass_eAllStructuralFeatures(): Containment {
+    private readonly _EClass_eAllStructuralFeatures = new $lwCore.Containment(this._EClass, "eAllStructuralFeatures", "ecore-EClass-eAllStructuralFeatures", "ecore-EClass-eAllStructuralFeatures").isMultiple();
+    get EClass_eAllStructuralFeatures(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllStructuralFeatures;
     }
-    private readonly _EClass_eAllSuperTypes = new Containment(this._EClass, "eAllSuperTypes", "ecore-EClass-eAllSuperTypes", "ecore-EClass-eAllSuperTypes").isMultiple();
-    get EClass_eAllSuperTypes(): Containment {
+    private readonly _EClass_eAllSuperTypes = new $lwCore.Containment(this._EClass, "eAllSuperTypes", "ecore-EClass-eAllSuperTypes", "ecore-EClass-eAllSuperTypes").isMultiple();
+    get EClass_eAllSuperTypes(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllSuperTypes;
     }
-    private readonly _EClass_eIDAttribute = new Containment(this._EClass, "eIDAttribute", "ecore-EClass-eIDAttribute", "ecore-EClass-eIDAttribute").isMultiple();
-    get EClass_eIDAttribute(): Containment {
+    private readonly _EClass_eIDAttribute = new $lwCore.Containment(this._EClass, "eIDAttribute", "ecore-EClass-eIDAttribute", "ecore-EClass-eIDAttribute").isMultiple();
+    get EClass_eIDAttribute(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eIDAttribute;
     }
-    private readonly _EClass_eStructuralFeatures = new Containment(this._EClass, "eStructuralFeatures", "ecore-EClass-eStructuralFeatures", "ecore-EClass-eStructuralFeatures").isMultiple();
-    get EClass_eStructuralFeatures(): Containment {
+    private readonly _EClass_eStructuralFeatures = new $lwCore.Containment(this._EClass, "eStructuralFeatures", "ecore-EClass-eStructuralFeatures", "ecore-EClass-eStructuralFeatures").isMultiple();
+    get EClass_eStructuralFeatures(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eStructuralFeatures;
     }
-    private readonly _EClass_eGenericSuperTypes = new Containment(this._EClass, "eGenericSuperTypes", "ecore-EClass-eGenericSuperTypes", "ecore-EClass-eGenericSuperTypes").isMultiple();
-    get EClass_eGenericSuperTypes(): Containment {
+    private readonly _EClass_eGenericSuperTypes = new $lwCore.Containment(this._EClass, "eGenericSuperTypes", "ecore-EClass-eGenericSuperTypes", "ecore-EClass-eGenericSuperTypes").isMultiple();
+    get EClass_eGenericSuperTypes(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eGenericSuperTypes;
     }
-    private readonly _EClass_eAllGenericSuperTypes = new Containment(this._EClass, "eAllGenericSuperTypes", "ecore-EClass-eAllGenericSuperTypes", "ecore-EClass-eAllGenericSuperTypes").isMultiple();
-    get EClass_eAllGenericSuperTypes(): Containment {
+    private readonly _EClass_eAllGenericSuperTypes = new $lwCore.Containment(this._EClass, "eAllGenericSuperTypes", "ecore-EClass-eAllGenericSuperTypes", "ecore-EClass-eAllGenericSuperTypes").isMultiple();
+    get EClass_eAllGenericSuperTypes(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClass_eAllGenericSuperTypes;
     }
 
-    public readonly _EClassifier = new Concept(this._language, "EClassifier", "ecore-EClassifier", "ecore-EClassifier", true);
-    get EClassifier(): Concept {
+    public readonly _EClassifier = new $lwCore.Concept(this._language, "EClassifier", "ecore-EClassifier", "ecore-EClassifier", $lwCore.ConceptModifier.abstract);
+    get EClassifier(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EClassifier;
     }
-    private readonly _EClassifier_instanceClassName = new Property(this._EClassifier, "instanceClassName", "ecore-EClassifier-instanceClassName", "ecore-EClassifier-instanceClassName");
-    get EClassifier_instanceClassName(): Property {
+    private readonly _EClassifier_instanceClassName = new $lwCore.Property(this._EClassifier, "instanceClassName", "ecore-EClassifier-instanceClassName", "ecore-EClassifier-instanceClassName");
+    get EClassifier_instanceClassName(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EClassifier_instanceClassName;
     }
-    private readonly _EClassifier_instanceClass = new Property(this._EClassifier, "instanceClass", "ecore-EClassifier-instanceClass", "ecore-EClassifier-instanceClass");
-    get EClassifier_instanceClass(): Property {
+    private readonly _EClassifier_instanceClass = new $lwCore.Property(this._EClassifier, "instanceClass", "ecore-EClassifier-instanceClass", "ecore-EClassifier-instanceClass");
+    get EClassifier_instanceClass(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EClassifier_instanceClass;
     }
-    private readonly _EClassifier_defaultValue = new Property(this._EClassifier, "defaultValue", "ecore-EClassifier-defaultValue", "ecore-EClassifier-defaultValue");
-    get EClassifier_defaultValue(): Property {
+    private readonly _EClassifier_defaultValue = new $lwCore.Property(this._EClassifier, "defaultValue", "ecore-EClassifier-defaultValue", "ecore-EClassifier-defaultValue");
+    get EClassifier_defaultValue(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EClassifier_defaultValue;
     }
-    private readonly _EClassifier_instanceTypeName = new Property(this._EClassifier, "instanceTypeName", "ecore-EClassifier-instanceTypeName", "ecore-EClassifier-instanceTypeName");
-    get EClassifier_instanceTypeName(): Property {
+    private readonly _EClassifier_instanceTypeName = new $lwCore.Property(this._EClassifier, "instanceTypeName", "ecore-EClassifier-instanceTypeName", "ecore-EClassifier-instanceTypeName");
+    get EClassifier_instanceTypeName(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EClassifier_instanceTypeName;
     }
-    private readonly _EClassifier_ePackage = new Containment(this._EClassifier, "ePackage", "ecore-EClassifier-ePackage", "ecore-EClassifier-ePackage").isMultiple();
-    get EClassifier_ePackage(): Containment {
+    private readonly _EClassifier_ePackage = new $lwCore.Containment(this._EClassifier, "ePackage", "ecore-EClassifier-ePackage", "ecore-EClassifier-ePackage").isMultiple();
+    get EClassifier_ePackage(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClassifier_ePackage;
     }
-    private readonly _EClassifier_eTypeParameters = new Containment(this._EClassifier, "eTypeParameters", "ecore-EClassifier-eTypeParameters", "ecore-EClassifier-eTypeParameters").isMultiple();
-    get EClassifier_eTypeParameters(): Containment {
+    private readonly _EClassifier_eTypeParameters = new $lwCore.Containment(this._EClassifier, "eTypeParameters", "ecore-EClassifier-eTypeParameters", "ecore-EClassifier-eTypeParameters").isMultiple();
+    get EClassifier_eTypeParameters(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EClassifier_eTypeParameters;
     }
 
-    public readonly _EDataType = new Concept(this._language, "EDataType", "ecore-EDataType", "ecore-EDataType", false);
-    get EDataType(): Concept {
+    public readonly _EDataType = new $lwCore.Concept(this._language, "EDataType", "ecore-EDataType", "ecore-EDataType", $lwCore.ConceptModifier.concrete);
+    get EDataType(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EDataType;
     }
-    private readonly _EDataType_serializable = new Property(this._EDataType, "serializable", "ecore-EDataType-serializable", "ecore-EDataType-serializable");
-    get EDataType_serializable(): Property {
+    private readonly _EDataType_serializable = new $lwCore.Property(this._EDataType, "serializable", "ecore-EDataType-serializable", "ecore-EDataType-serializable");
+    get EDataType_serializable(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EDataType_serializable;
     }
 
-    public readonly _EEnum = new Concept(this._language, "EEnum", "ecore-EEnum", "ecore-EEnum", false);
-    get EEnum(): Concept {
+    public readonly _EEnum = new $lwCore.Concept(this._language, "EEnum", "ecore-EEnum", "ecore-EEnum", $lwCore.ConceptModifier.concrete);
+    get EEnum(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EEnum;
     }
-    private readonly _EEnum_eLiterals = new Containment(this._EEnum, "eLiterals", "ecore-EEnum-eLiterals", "ecore-EEnum-eLiterals").isMultiple();
-    get EEnum_eLiterals(): Containment {
+    private readonly _EEnum_eLiterals = new $lwCore.Containment(this._EEnum, "eLiterals", "ecore-EEnum-eLiterals", "ecore-EEnum-eLiterals").isMultiple();
+    get EEnum_eLiterals(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EEnum_eLiterals;
     }
 
-    public readonly _EEnumLiteral = new Concept(this._language, "EEnumLiteral", "ecore-EEnumLiteral", "ecore-EEnumLiteral", false);
-    get EEnumLiteral(): Concept {
+    public readonly _EEnumLiteral = new $lwCore.Concept(this._language, "EEnumLiteral", "ecore-EEnumLiteral", "ecore-EEnumLiteral", $lwCore.ConceptModifier.concrete);
+    get EEnumLiteral(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EEnumLiteral;
     }
-    private readonly _EEnumLiteral_value = new Property(this._EEnumLiteral, "value", "ecore-EEnumLiteral-value", "ecore-EEnumLiteral-value");
-    get EEnumLiteral_value(): Property {
+    private readonly _EEnumLiteral_value = new $lwCore.Property(this._EEnumLiteral, "value", "ecore-EEnumLiteral-value", "ecore-EEnumLiteral-value");
+    get EEnumLiteral_value(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EEnumLiteral_value;
     }
-    private readonly _EEnumLiteral_instance = new Property(this._EEnumLiteral, "instance", "ecore-EEnumLiteral-instance", "ecore-EEnumLiteral-instance");
-    get EEnumLiteral_instance(): Property {
+    private readonly _EEnumLiteral_instance = new $lwCore.Property(this._EEnumLiteral, "instance", "ecore-EEnumLiteral-instance", "ecore-EEnumLiteral-instance");
+    get EEnumLiteral_instance(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EEnumLiteral_instance;
     }
-    private readonly _EEnumLiteral_literal = new Property(this._EEnumLiteral, "literal", "ecore-EEnumLiteral-literal", "ecore-EEnumLiteral-literal");
-    get EEnumLiteral_literal(): Property {
+    private readonly _EEnumLiteral_literal = new $lwCore.Property(this._EEnumLiteral, "literal", "ecore-EEnumLiteral-literal", "ecore-EEnumLiteral-literal");
+    get EEnumLiteral_literal(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EEnumLiteral_literal;
     }
-    private readonly _EEnumLiteral_eEnum = new Containment(this._EEnumLiteral, "eEnum", "ecore-EEnumLiteral-eEnum", "ecore-EEnumLiteral-eEnum").isMultiple();
-    get EEnumLiteral_eEnum(): Containment {
+    private readonly _EEnumLiteral_eEnum = new $lwCore.Containment(this._EEnumLiteral, "eEnum", "ecore-EEnumLiteral-eEnum", "ecore-EEnumLiteral-eEnum").isMultiple();
+    get EEnumLiteral_eEnum(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EEnumLiteral_eEnum;
     }
 
-    public readonly _EFactory = new Concept(this._language, "EFactory", "ecore-EFactory", "ecore-EFactory", false);
-    get EFactory(): Concept {
+    public readonly _EFactory = new $lwCore.Concept(this._language, "EFactory", "ecore-EFactory", "ecore-EFactory", $lwCore.ConceptModifier.concrete);
+    get EFactory(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EFactory;
     }
-    private readonly _EFactory_ePackage = new Containment(this._EFactory, "ePackage", "ecore-EFactory-ePackage", "ecore-EFactory-ePackage").isMultiple();
-    get EFactory_ePackage(): Containment {
+    private readonly _EFactory_ePackage = new $lwCore.Containment(this._EFactory, "ePackage", "ecore-EFactory-ePackage", "ecore-EFactory-ePackage").isMultiple();
+    get EFactory_ePackage(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EFactory_ePackage;
     }
 
-    public readonly _EGenericType = new Concept(this._language, "EGenericType", "ecore-EGenericType", "ecore-EGenericType", false);
-    get EGenericType(): Concept {
+    public readonly _EGenericType = new $lwCore.Concept(this._language, "EGenericType", "ecore-EGenericType", "ecore-EGenericType", $lwCore.ConceptModifier.concrete);
+    get EGenericType(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EGenericType;
     }
-    private readonly _EGenericType_eUpperBound = new Containment(this._EGenericType, "eUpperBound", "ecore-EGenericType-eUpperBound", "ecore-EGenericType-eUpperBound").isMultiple();
-    get EGenericType_eUpperBound(): Containment {
+    private readonly _EGenericType_eUpperBound = new $lwCore.Containment(this._EGenericType, "eUpperBound", "ecore-EGenericType-eUpperBound", "ecore-EGenericType-eUpperBound").isMultiple();
+    get EGenericType_eUpperBound(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EGenericType_eUpperBound;
     }
-    private readonly _EGenericType_eTypeArguments = new Containment(this._EGenericType, "eTypeArguments", "ecore-EGenericType-eTypeArguments", "ecore-EGenericType-eTypeArguments").isMultiple();
-    get EGenericType_eTypeArguments(): Containment {
+    private readonly _EGenericType_eTypeArguments = new $lwCore.Containment(this._EGenericType, "eTypeArguments", "ecore-EGenericType-eTypeArguments", "ecore-EGenericType-eTypeArguments").isMultiple();
+    get EGenericType_eTypeArguments(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EGenericType_eTypeArguments;
     }
-    private readonly _EGenericType_eRawType = new Containment(this._EGenericType, "eRawType", "ecore-EGenericType-eRawType", "ecore-EGenericType-eRawType").isMultiple();
-    get EGenericType_eRawType(): Containment {
+    private readonly _EGenericType_eRawType = new $lwCore.Containment(this._EGenericType, "eRawType", "ecore-EGenericType-eRawType", "ecore-EGenericType-eRawType").isMultiple();
+    get EGenericType_eRawType(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EGenericType_eRawType;
     }
-    private readonly _EGenericType_eLowerBound = new Containment(this._EGenericType, "eLowerBound", "ecore-EGenericType-eLowerBound", "ecore-EGenericType-eLowerBound").isMultiple();
-    get EGenericType_eLowerBound(): Containment {
+    private readonly _EGenericType_eLowerBound = new $lwCore.Containment(this._EGenericType, "eLowerBound", "ecore-EGenericType-eLowerBound", "ecore-EGenericType-eLowerBound").isMultiple();
+    get EGenericType_eLowerBound(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EGenericType_eLowerBound;
     }
-    private readonly _EGenericType_eTypeParameter = new Containment(this._EGenericType, "eTypeParameter", "ecore-EGenericType-eTypeParameter", "ecore-EGenericType-eTypeParameter").isMultiple();
-    get EGenericType_eTypeParameter(): Containment {
+    private readonly _EGenericType_eTypeParameter = new $lwCore.Containment(this._EGenericType, "eTypeParameter", "ecore-EGenericType-eTypeParameter", "ecore-EGenericType-eTypeParameter").isMultiple();
+    get EGenericType_eTypeParameter(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EGenericType_eTypeParameter;
     }
-    private readonly _EGenericType_eClassifier = new Containment(this._EGenericType, "eClassifier", "ecore-EGenericType-eClassifier", "ecore-EGenericType-eClassifier").isMultiple();
-    get EGenericType_eClassifier(): Containment {
+    private readonly _EGenericType_eClassifier = new $lwCore.Containment(this._EGenericType, "eClassifier", "ecore-EGenericType-eClassifier", "ecore-EGenericType-eClassifier").isMultiple();
+    get EGenericType_eClassifier(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EGenericType_eClassifier;
     }
 
-    public readonly _EModelElement = new Concept(this._language, "EModelElement", "ecore-EModelElement", "ecore-EModelElement", true);
-    get EModelElement(): Concept {
+    public readonly _EModelElement = new $lwCore.Concept(this._language, "EModelElement", "ecore-EModelElement", "ecore-EModelElement", $lwCore.ConceptModifier.abstract);
+    get EModelElement(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EModelElement;
     }
-    private readonly _EModelElement_eAnnotations = new Containment(this._EModelElement, "eAnnotations", "ecore-EModelElement-eAnnotations", "ecore-EModelElement-eAnnotations").isMultiple();
-    get EModelElement_eAnnotations(): Containment {
+    private readonly _EModelElement_eAnnotations = new $lwCore.Containment(this._EModelElement, "eAnnotations", "ecore-EModelElement-eAnnotations", "ecore-EModelElement-eAnnotations").isMultiple();
+    get EModelElement_eAnnotations(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EModelElement_eAnnotations;
     }
 
-    public readonly _ENamedElement = new Concept(this._language, "ENamedElement", "ecore-ENamedElement", "ecore-ENamedElement", true);
-    get ENamedElement(): Concept {
+    public readonly _ENamedElement = new $lwCore.Concept(this._language, "ENamedElement", "ecore-ENamedElement", "ecore-ENamedElement", $lwCore.ConceptModifier.abstract);
+    get ENamedElement(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._ENamedElement;
     }
-    private readonly _ENamedElement_name = new Property(this._ENamedElement, "name", "ecore-ENamedElement-name", "ecore-ENamedElement-name");
-    get ENamedElement_name(): Property {
+    private readonly _ENamedElement_name = new $lwCore.Property(this._ENamedElement, "name", "ecore-ENamedElement-name", "ecore-ENamedElement-name");
+    get ENamedElement_name(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ENamedElement_name;
     }
 
-    public readonly _EObject = new Concept(this._language, "EObject", "ecore-EObject", "ecore-EObject", false);
-    get EObject(): Concept {
+    public readonly _EObject = new $lwCore.Concept(this._language, "EObject", "ecore-EObject", "ecore-EObject", $lwCore.ConceptModifier.concrete);
+    get EObject(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EObject;
     }
 
-    public readonly _EOperation = new Concept(this._language, "EOperation", "ecore-EOperation", "ecore-EOperation", false);
-    get EOperation(): Concept {
+    public readonly _EOperation = new $lwCore.Concept(this._language, "EOperation", "ecore-EOperation", "ecore-EOperation", $lwCore.ConceptModifier.concrete);
+    get EOperation(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EOperation;
     }
-    private readonly _EOperation_eContainingClass = new Containment(this._EOperation, "eContainingClass", "ecore-EOperation-eContainingClass", "ecore-EOperation-eContainingClass").isMultiple();
-    get EOperation_eContainingClass(): Containment {
+    private readonly _EOperation_eContainingClass = new $lwCore.Containment(this._EOperation, "eContainingClass", "ecore-EOperation-eContainingClass", "ecore-EOperation-eContainingClass").isMultiple();
+    get EOperation_eContainingClass(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EOperation_eContainingClass;
     }
-    private readonly _EOperation_eTypeParameters = new Containment(this._EOperation, "eTypeParameters", "ecore-EOperation-eTypeParameters", "ecore-EOperation-eTypeParameters").isMultiple();
-    get EOperation_eTypeParameters(): Containment {
+    private readonly _EOperation_eTypeParameters = new $lwCore.Containment(this._EOperation, "eTypeParameters", "ecore-EOperation-eTypeParameters", "ecore-EOperation-eTypeParameters").isMultiple();
+    get EOperation_eTypeParameters(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EOperation_eTypeParameters;
     }
-    private readonly _EOperation_eParameters = new Containment(this._EOperation, "eParameters", "ecore-EOperation-eParameters", "ecore-EOperation-eParameters").isMultiple();
-    get EOperation_eParameters(): Containment {
+    private readonly _EOperation_eParameters = new $lwCore.Containment(this._EOperation, "eParameters", "ecore-EOperation-eParameters", "ecore-EOperation-eParameters").isMultiple();
+    get EOperation_eParameters(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EOperation_eParameters;
     }
-    private readonly _EOperation_eExceptions = new Containment(this._EOperation, "eExceptions", "ecore-EOperation-eExceptions", "ecore-EOperation-eExceptions").isMultiple();
-    get EOperation_eExceptions(): Containment {
+    private readonly _EOperation_eExceptions = new $lwCore.Containment(this._EOperation, "eExceptions", "ecore-EOperation-eExceptions", "ecore-EOperation-eExceptions").isMultiple();
+    get EOperation_eExceptions(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EOperation_eExceptions;
     }
-    private readonly _EOperation_eGenericExceptions = new Containment(this._EOperation, "eGenericExceptions", "ecore-EOperation-eGenericExceptions", "ecore-EOperation-eGenericExceptions").isMultiple();
-    get EOperation_eGenericExceptions(): Containment {
+    private readonly _EOperation_eGenericExceptions = new $lwCore.Containment(this._EOperation, "eGenericExceptions", "ecore-EOperation-eGenericExceptions", "ecore-EOperation-eGenericExceptions").isMultiple();
+    get EOperation_eGenericExceptions(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EOperation_eGenericExceptions;
     }
 
-    public readonly _EPackage = new Concept(this._language, "EPackage", "ecore-EPackage", "ecore-EPackage", false);
-    get EPackage(): Concept {
+    public readonly _EPackage = new $lwCore.Concept(this._language, "EPackage", "ecore-EPackage", "ecore-EPackage", $lwCore.ConceptModifier.concrete);
+    get EPackage(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EPackage;
     }
-    private readonly _EPackage_nsURI = new Property(this._EPackage, "nsURI", "ecore-EPackage-nsURI", "ecore-EPackage-nsURI");
-    get EPackage_nsURI(): Property {
+    private readonly _EPackage_nsURI = new $lwCore.Property(this._EPackage, "nsURI", "ecore-EPackage-nsURI", "ecore-EPackage-nsURI");
+    get EPackage_nsURI(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EPackage_nsURI;
     }
-    private readonly _EPackage_nsPrefix = new Property(this._EPackage, "nsPrefix", "ecore-EPackage-nsPrefix", "ecore-EPackage-nsPrefix");
-    get EPackage_nsPrefix(): Property {
+    private readonly _EPackage_nsPrefix = new $lwCore.Property(this._EPackage, "nsPrefix", "ecore-EPackage-nsPrefix", "ecore-EPackage-nsPrefix");
+    get EPackage_nsPrefix(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EPackage_nsPrefix;
     }
-    private readonly _EPackage_eFactoryInstance = new Containment(this._EPackage, "eFactoryInstance", "ecore-EPackage-eFactoryInstance", "ecore-EPackage-eFactoryInstance").isMultiple();
-    get EPackage_eFactoryInstance(): Containment {
+    private readonly _EPackage_eFactoryInstance = new $lwCore.Containment(this._EPackage, "eFactoryInstance", "ecore-EPackage-eFactoryInstance", "ecore-EPackage-eFactoryInstance").isMultiple();
+    get EPackage_eFactoryInstance(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EPackage_eFactoryInstance;
     }
-    private readonly _EPackage_eClassifiers = new Containment(this._EPackage, "eClassifiers", "ecore-EPackage-eClassifiers", "ecore-EPackage-eClassifiers").isMultiple();
-    get EPackage_eClassifiers(): Containment {
+    private readonly _EPackage_eClassifiers = new $lwCore.Containment(this._EPackage, "eClassifiers", "ecore-EPackage-eClassifiers", "ecore-EPackage-eClassifiers").isMultiple();
+    get EPackage_eClassifiers(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EPackage_eClassifiers;
     }
-    private readonly _EPackage_eSubpackages = new Containment(this._EPackage, "eSubpackages", "ecore-EPackage-eSubpackages", "ecore-EPackage-eSubpackages").isMultiple();
-    get EPackage_eSubpackages(): Containment {
+    private readonly _EPackage_eSubpackages = new $lwCore.Containment(this._EPackage, "eSubpackages", "ecore-EPackage-eSubpackages", "ecore-EPackage-eSubpackages").isMultiple();
+    get EPackage_eSubpackages(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EPackage_eSubpackages;
     }
-    private readonly _EPackage_eSuperPackage = new Containment(this._EPackage, "eSuperPackage", "ecore-EPackage-eSuperPackage", "ecore-EPackage-eSuperPackage").isMultiple();
-    get EPackage_eSuperPackage(): Containment {
+    private readonly _EPackage_eSuperPackage = new $lwCore.Containment(this._EPackage, "eSuperPackage", "ecore-EPackage-eSuperPackage", "ecore-EPackage-eSuperPackage").isMultiple();
+    get EPackage_eSuperPackage(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EPackage_eSuperPackage;
     }
 
-    public readonly _EParameter = new Concept(this._language, "EParameter", "ecore-EParameter", "ecore-EParameter", false);
-    get EParameter(): Concept {
+    public readonly _EParameter = new $lwCore.Concept(this._language, "EParameter", "ecore-EParameter", "ecore-EParameter", $lwCore.ConceptModifier.concrete);
+    get EParameter(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EParameter;
     }
-    private readonly _EParameter_eOperation = new Containment(this._EParameter, "eOperation", "ecore-EParameter-eOperation", "ecore-EParameter-eOperation").isMultiple();
-    get EParameter_eOperation(): Containment {
+    private readonly _EParameter_eOperation = new $lwCore.Containment(this._EParameter, "eOperation", "ecore-EParameter-eOperation", "ecore-EParameter-eOperation").isMultiple();
+    get EParameter_eOperation(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EParameter_eOperation;
     }
 
-    public readonly _EReference = new Concept(this._language, "EReference", "ecore-EReference", "ecore-EReference", false);
-    get EReference(): Concept {
+    public readonly _EReference = new $lwCore.Concept(this._language, "EReference", "ecore-EReference", "ecore-EReference", $lwCore.ConceptModifier.concrete);
+    get EReference(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EReference;
     }
-    private readonly _EReference_ecorecontainment = new Property(this._EReference, "ecorecontainment", "ecore-EReference-ecorecontainment", "ecore-EReference-ecorecontainment");
-    get EReference_ecorecontainment(): Property {
+    private readonly _EReference_ecorecontainment = new $lwCore.Property(this._EReference, "ecorecontainment", "ecore-EReference-ecorecontainment", "ecore-EReference-ecorecontainment");
+    get EReference_ecorecontainment(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EReference_ecorecontainment;
     }
-    private readonly _EReference_container = new Property(this._EReference, "container", "ecore-EReference-container", "ecore-EReference-container");
-    get EReference_container(): Property {
+    private readonly _EReference_container = new $lwCore.Property(this._EReference, "container", "ecore-EReference-container", "ecore-EReference-container");
+    get EReference_container(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EReference_container;
     }
-    private readonly _EReference_resolveProxies = new Property(this._EReference, "resolveProxies", "ecore-EReference-resolveProxies", "ecore-EReference-resolveProxies");
-    get EReference_resolveProxies(): Property {
+    private readonly _EReference_resolveProxies = new $lwCore.Property(this._EReference, "resolveProxies", "ecore-EReference-resolveProxies", "ecore-EReference-resolveProxies");
+    get EReference_resolveProxies(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EReference_resolveProxies;
     }
-    private readonly _EReference_eOpposite = new Containment(this._EReference, "eOpposite", "ecore-EReference-eOpposite", "ecore-EReference-eOpposite").isMultiple();
-    get EReference_eOpposite(): Containment {
+    private readonly _EReference_eOpposite = new $lwCore.Containment(this._EReference, "eOpposite", "ecore-EReference-eOpposite", "ecore-EReference-eOpposite").isMultiple();
+    get EReference_eOpposite(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EReference_eOpposite;
     }
-    private readonly _EReference_eReferenceType = new Containment(this._EReference, "eReferenceType", "ecore-EReference-eReferenceType", "ecore-EReference-eReferenceType").isMultiple();
-    get EReference_eReferenceType(): Containment {
+    private readonly _EReference_eReferenceType = new $lwCore.Containment(this._EReference, "eReferenceType", "ecore-EReference-eReferenceType", "ecore-EReference-eReferenceType").isMultiple();
+    get EReference_eReferenceType(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EReference_eReferenceType;
     }
-    private readonly _EReference_eKeys = new Containment(this._EReference, "eKeys", "ecore-EReference-eKeys", "ecore-EReference-eKeys").isMultiple();
-    get EReference_eKeys(): Containment {
+    private readonly _EReference_eKeys = new $lwCore.Containment(this._EReference, "eKeys", "ecore-EReference-eKeys", "ecore-EReference-eKeys").isMultiple();
+    get EReference_eKeys(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EReference_eKeys;
     }
 
-    public readonly _EStringToStringMapEntry = new Concept(this._language, "EStringToStringMapEntry", "ecore-EStringToStringMapEntry", "ecore-EStringToStringMapEntry", false);
-    get EStringToStringMapEntry(): Concept {
+    public readonly _EStringToStringMapEntry = new $lwCore.Concept(this._language, "EStringToStringMapEntry", "ecore-EStringToStringMapEntry", "ecore-EStringToStringMapEntry", $lwCore.ConceptModifier.concrete);
+    get EStringToStringMapEntry(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EStringToStringMapEntry;
     }
-    private readonly _EStringToStringMapEntry_key = new Property(this._EStringToStringMapEntry, "key", "ecore-EStringToStringMapEntry-key", "ecore-EStringToStringMapEntry-key");
-    get EStringToStringMapEntry_key(): Property {
+    private readonly _EStringToStringMapEntry_key = new $lwCore.Property(this._EStringToStringMapEntry, "key", "ecore-EStringToStringMapEntry-key", "ecore-EStringToStringMapEntry-key");
+    get EStringToStringMapEntry_key(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStringToStringMapEntry_key;
     }
-    private readonly _EStringToStringMapEntry_value = new Property(this._EStringToStringMapEntry, "value", "ecore-EStringToStringMapEntry-value", "ecore-EStringToStringMapEntry-value");
-    get EStringToStringMapEntry_value(): Property {
+    private readonly _EStringToStringMapEntry_value = new $lwCore.Property(this._EStringToStringMapEntry, "value", "ecore-EStringToStringMapEntry-value", "ecore-EStringToStringMapEntry-value");
+    get EStringToStringMapEntry_value(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStringToStringMapEntry_value;
     }
 
-    public readonly _EStructuralFeature = new Concept(this._language, "EStructuralFeature", "ecore-EStructuralFeature", "ecore-EStructuralFeature", true);
-    get EStructuralFeature(): Concept {
+    public readonly _EStructuralFeature = new $lwCore.Concept(this._language, "EStructuralFeature", "ecore-EStructuralFeature", "ecore-EStructuralFeature", $lwCore.ConceptModifier.abstract);
+    get EStructuralFeature(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._EStructuralFeature;
     }
-    private readonly _EStructuralFeature_changeable = new Property(this._EStructuralFeature, "changeable", "ecore-EStructuralFeature-changeable", "ecore-EStructuralFeature-changeable");
-    get EStructuralFeature_changeable(): Property {
+    private readonly _EStructuralFeature_changeable = new $lwCore.Property(this._EStructuralFeature, "changeable", "ecore-EStructuralFeature-changeable", "ecore-EStructuralFeature-changeable");
+    get EStructuralFeature_changeable(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_changeable;
     }
-    private readonly _EStructuralFeature_volatile = new Property(this._EStructuralFeature, "volatile", "ecore-EStructuralFeature-volatile", "ecore-EStructuralFeature-volatile");
-    get EStructuralFeature_volatile(): Property {
+    private readonly _EStructuralFeature_volatile = new $lwCore.Property(this._EStructuralFeature, "volatile", "ecore-EStructuralFeature-volatile", "ecore-EStructuralFeature-volatile");
+    get EStructuralFeature_volatile(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_volatile;
     }
-    private readonly _EStructuralFeature_transient = new Property(this._EStructuralFeature, "transient", "ecore-EStructuralFeature-transient", "ecore-EStructuralFeature-transient");
-    get EStructuralFeature_transient(): Property {
+    private readonly _EStructuralFeature_transient = new $lwCore.Property(this._EStructuralFeature, "transient", "ecore-EStructuralFeature-transient", "ecore-EStructuralFeature-transient");
+    get EStructuralFeature_transient(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_transient;
     }
-    private readonly _EStructuralFeature_defaultValueLiteral = new Property(this._EStructuralFeature, "defaultValueLiteral", "ecore-EStructuralFeature-defaultValueLiteral", "ecore-EStructuralFeature-defaultValueLiteral");
-    get EStructuralFeature_defaultValueLiteral(): Property {
+    private readonly _EStructuralFeature_defaultValueLiteral = new $lwCore.Property(this._EStructuralFeature, "defaultValueLiteral", "ecore-EStructuralFeature-defaultValueLiteral", "ecore-EStructuralFeature-defaultValueLiteral");
+    get EStructuralFeature_defaultValueLiteral(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_defaultValueLiteral;
     }
-    private readonly _EStructuralFeature_defaultValue = new Property(this._EStructuralFeature, "defaultValue", "ecore-EStructuralFeature-defaultValue", "ecore-EStructuralFeature-defaultValue");
-    get EStructuralFeature_defaultValue(): Property {
+    private readonly _EStructuralFeature_defaultValue = new $lwCore.Property(this._EStructuralFeature, "defaultValue", "ecore-EStructuralFeature-defaultValue", "ecore-EStructuralFeature-defaultValue");
+    get EStructuralFeature_defaultValue(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_defaultValue;
     }
-    private readonly _EStructuralFeature_unsettable = new Property(this._EStructuralFeature, "unsettable", "ecore-EStructuralFeature-unsettable", "ecore-EStructuralFeature-unsettable");
-    get EStructuralFeature_unsettable(): Property {
+    private readonly _EStructuralFeature_unsettable = new $lwCore.Property(this._EStructuralFeature, "unsettable", "ecore-EStructuralFeature-unsettable", "ecore-EStructuralFeature-unsettable");
+    get EStructuralFeature_unsettable(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_unsettable;
     }
-    private readonly _EStructuralFeature_derived = new Property(this._EStructuralFeature, "derived", "ecore-EStructuralFeature-derived", "ecore-EStructuralFeature-derived");
-    get EStructuralFeature_derived(): Property {
+    private readonly _EStructuralFeature_derived = new $lwCore.Property(this._EStructuralFeature, "derived", "ecore-EStructuralFeature-derived", "ecore-EStructuralFeature-derived");
+    get EStructuralFeature_derived(): $lwCore.Property {
         this.ensureWiredUp();
         return this._EStructuralFeature_derived;
     }
-    private readonly _EStructuralFeature_eContainingClass = new Containment(this._EStructuralFeature, "eContainingClass", "ecore-EStructuralFeature-eContainingClass", "ecore-EStructuralFeature-eContainingClass").isMultiple();
-    get EStructuralFeature_eContainingClass(): Containment {
+    private readonly _EStructuralFeature_eContainingClass = new $lwCore.Containment(this._EStructuralFeature, "eContainingClass", "ecore-EStructuralFeature-eContainingClass", "ecore-EStructuralFeature-eContainingClass").isMultiple();
+    get EStructuralFeature_eContainingClass(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._EStructuralFeature_eContainingClass;
     }
 
-    public readonly _ETypeParameter = new Concept(this._language, "ETypeParameter", "ecore-ETypeParameter", "ecore-ETypeParameter", false);
-    get ETypeParameter(): Concept {
+    public readonly _ETypeParameter = new $lwCore.Concept(this._language, "ETypeParameter", "ecore-ETypeParameter", "ecore-ETypeParameter", $lwCore.ConceptModifier.concrete);
+    get ETypeParameter(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._ETypeParameter;
     }
-    private readonly _ETypeParameter_eBounds = new Containment(this._ETypeParameter, "eBounds", "ecore-ETypeParameter-eBounds", "ecore-ETypeParameter-eBounds").isMultiple();
-    get ETypeParameter_eBounds(): Containment {
+    private readonly _ETypeParameter_eBounds = new $lwCore.Containment(this._ETypeParameter, "eBounds", "ecore-ETypeParameter-eBounds", "ecore-ETypeParameter-eBounds").isMultiple();
+    get ETypeParameter_eBounds(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._ETypeParameter_eBounds;
     }
 
-    public readonly _ETypedElement = new Concept(this._language, "ETypedElement", "ecore-ETypedElement", "ecore-ETypedElement", true);
-    get ETypedElement(): Concept {
+    public readonly _ETypedElement = new $lwCore.Concept(this._language, "ETypedElement", "ecore-ETypedElement", "ecore-ETypedElement", $lwCore.ConceptModifier.abstract);
+    get ETypedElement(): $lwCore.Concept {
         this.ensureWiredUp();
         return this._ETypedElement;
     }
-    private readonly _ETypedElement_ordered = new Property(this._ETypedElement, "ordered", "ecore-ETypedElement-ordered", "ecore-ETypedElement-ordered");
-    get ETypedElement_ordered(): Property {
+    private readonly _ETypedElement_ordered = new $lwCore.Property(this._ETypedElement, "ordered", "ecore-ETypedElement-ordered", "ecore-ETypedElement-ordered");
+    get ETypedElement_ordered(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ETypedElement_ordered;
     }
-    private readonly _ETypedElement_unique = new Property(this._ETypedElement, "unique", "ecore-ETypedElement-unique", "ecore-ETypedElement-unique");
-    get ETypedElement_unique(): Property {
+    private readonly _ETypedElement_unique = new $lwCore.Property(this._ETypedElement, "unique", "ecore-ETypedElement-unique", "ecore-ETypedElement-unique");
+    get ETypedElement_unique(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ETypedElement_unique;
     }
-    private readonly _ETypedElement_lowerBound = new Property(this._ETypedElement, "lowerBound", "ecore-ETypedElement-lowerBound", "ecore-ETypedElement-lowerBound");
-    get ETypedElement_lowerBound(): Property {
+    private readonly _ETypedElement_lowerBound = new $lwCore.Property(this._ETypedElement, "lowerBound", "ecore-ETypedElement-lowerBound", "ecore-ETypedElement-lowerBound");
+    get ETypedElement_lowerBound(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ETypedElement_lowerBound;
     }
-    private readonly _ETypedElement_upperBound = new Property(this._ETypedElement, "upperBound", "ecore-ETypedElement-upperBound", "ecore-ETypedElement-upperBound");
-    get ETypedElement_upperBound(): Property {
+    private readonly _ETypedElement_upperBound = new $lwCore.Property(this._ETypedElement, "upperBound", "ecore-ETypedElement-upperBound", "ecore-ETypedElement-upperBound");
+    get ETypedElement_upperBound(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ETypedElement_upperBound;
     }
-    private readonly _ETypedElement_many = new Property(this._ETypedElement, "many", "ecore-ETypedElement-many", "ecore-ETypedElement-many");
-    get ETypedElement_many(): Property {
+    private readonly _ETypedElement_many = new $lwCore.Property(this._ETypedElement, "many", "ecore-ETypedElement-many", "ecore-ETypedElement-many");
+    get ETypedElement_many(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ETypedElement_many;
     }
-    private readonly _ETypedElement_required = new Property(this._ETypedElement, "required", "ecore-ETypedElement-required", "ecore-ETypedElement-required");
-    get ETypedElement_required(): Property {
+    private readonly _ETypedElement_required = new $lwCore.Property(this._ETypedElement, "required", "ecore-ETypedElement-required", "ecore-ETypedElement-required");
+    get ETypedElement_required(): $lwCore.Property {
         this.ensureWiredUp();
         return this._ETypedElement_required;
     }
-    private readonly _ETypedElement_eType = new Containment(this._ETypedElement, "eType", "ecore-ETypedElement-eType", "ecore-ETypedElement-eType").isMultiple();
-    get ETypedElement_eType(): Containment {
+    private readonly _ETypedElement_eType = new $lwCore.Containment(this._ETypedElement, "eType", "ecore-ETypedElement-eType", "ecore-ETypedElement-eType").isMultiple();
+    get ETypedElement_eType(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._ETypedElement_eType;
     }
-    private readonly _ETypedElement_eGenericType = new Containment(this._ETypedElement, "eGenericType", "ecore-ETypedElement-eGenericType", "ecore-ETypedElement-eGenericType").isMultiple();
-    get ETypedElement_eGenericType(): Containment {
+    private readonly _ETypedElement_eGenericType = new $lwCore.Containment(this._ETypedElement, "eGenericType", "ecore-ETypedElement-eGenericType", "ecore-ETypedElement-eGenericType").isMultiple();
+    get ETypedElement_eGenericType(): $lwCore.Containment {
         this.ensureWiredUp();
         return this._ETypedElement_eGenericType;
     }
@@ -576,19 +552,19 @@ export class ecoreBase implements ILanguageBase {
         this._language.havingEntities(this._EAnnotation, this._EAttribute, this._EClass, this._EClassifier, this._EDataType, this._EEnum, this._EEnumLiteral, this._EFactory, this._EGenericType, this._EModelElement, this._ENamedElement, this._EObject, this._EOperation, this._EPackage, this._EParameter, this._EReference, this._EStringToStringMapEntry, this._EStructuralFeature, this._ETypeParameter, this._ETypedElement);
         this._EAnnotation.extends = this._EModelElement;
         this._EAnnotation.havingFeatures(this._EAnnotation_source, this._EAnnotation_details, this._EAnnotation_eModelElement, this._EAnnotation_contents, this._EAnnotation_references);
-        this._EAnnotation_source.ofType(LionCore_builtinsBase.INSTANCE._String);
+        this._EAnnotation_source.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
         this._EAnnotation_details.ofType(this._EStringToStringMapEntry);
         this._EAnnotation_eModelElement.ofType(this._EModelElement);
         this._EAnnotation_contents.ofType(this._EObject);
         this._EAnnotation_references.ofType(this._EObject);
         this._EAttribute.extends = this._EStructuralFeature;
         this._EAttribute.havingFeatures(this._EAttribute_iD, this._EAttribute_eAttributeType);
-        this._EAttribute_iD.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EAttribute_iD.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
         this._EAttribute_eAttributeType.ofType(this._EDataType);
         this._EClass.extends = this._EClassifier;
         this._EClass.havingFeatures(this._EClass_abstract, this._EClass_interface, this._EClass_eSuperTypes, this._EClass_eOperations, this._EClass_eAllAttributes, this._EClass_eAllReferences, this._EClass_eReferences, this._EClass_eAttributes, this._EClass_eAllContainments, this._EClass_eAllOperations, this._EClass_eAllStructuralFeatures, this._EClass_eAllSuperTypes, this._EClass_eIDAttribute, this._EClass_eStructuralFeatures, this._EClass_eGenericSuperTypes, this._EClass_eAllGenericSuperTypes);
-        this._EClass_abstract.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EClass_interface.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EClass_abstract.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EClass_interface.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
         this._EClass_eSuperTypes.ofType(this._EClass);
         this._EClass_eOperations.ofType(this._EOperation);
         this._EClass_eAllAttributes.ofType(this._EAttribute);
@@ -605,23 +581,23 @@ export class ecoreBase implements ILanguageBase {
         this._EClass_eAllGenericSuperTypes.ofType(this._EGenericType);
         this._EClassifier.extends = this._ENamedElement;
         this._EClassifier.havingFeatures(this._EClassifier_instanceClassName, this._EClassifier_instanceClass, this._EClassifier_defaultValue, this._EClassifier_instanceTypeName, this._EClassifier_ePackage, this._EClassifier_eTypeParameters);
-        this._EClassifier_instanceClassName.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EClassifier_instanceClass.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EClassifier_defaultValue.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EClassifier_instanceTypeName.ofType(LionCore_builtinsBase.INSTANCE._String);
+        this._EClassifier_instanceClassName.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EClassifier_instanceClass.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EClassifier_defaultValue.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EClassifier_instanceTypeName.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
         this._EClassifier_ePackage.ofType(this._EPackage);
         this._EClassifier_eTypeParameters.ofType(this._ETypeParameter);
         this._EDataType.extends = this._EClassifier;
         this._EDataType.havingFeatures(this._EDataType_serializable);
-        this._EDataType_serializable.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EDataType_serializable.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
         this._EEnum.extends = this._EDataType;
         this._EEnum.havingFeatures(this._EEnum_eLiterals);
         this._EEnum_eLiterals.ofType(this._EEnumLiteral);
         this._EEnumLiteral.extends = this._ENamedElement;
         this._EEnumLiteral.havingFeatures(this._EEnumLiteral_value, this._EEnumLiteral_instance, this._EEnumLiteral_literal, this._EEnumLiteral_eEnum);
-        this._EEnumLiteral_value.ofType(LionCore_builtinsBase.INSTANCE._Integer);
-        this._EEnumLiteral_instance.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EEnumLiteral_literal.ofType(LionCore_builtinsBase.INSTANCE._String);
+        this._EEnumLiteral_value.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Integer);
+        this._EEnumLiteral_instance.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EEnumLiteral_literal.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
         this._EEnumLiteral_eEnum.ofType(this._EEnum);
         this._EFactory.extends = this._EModelElement;
         this._EFactory.havingFeatures(this._EFactory_ePackage);
@@ -637,7 +613,7 @@ export class ecoreBase implements ILanguageBase {
         this._EModelElement_eAnnotations.ofType(this._EAnnotation);
         this._ENamedElement.extends = this._EModelElement;
         this._ENamedElement.havingFeatures(this._ENamedElement_name);
-        this._ENamedElement_name.ofType(LionCore_builtinsBase.INSTANCE._String);
+        this._ENamedElement_name.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
         this._EOperation.extends = this._ETypedElement;
         this._EOperation.havingFeatures(this._EOperation_eContainingClass, this._EOperation_eTypeParameters, this._EOperation_eParameters, this._EOperation_eExceptions, this._EOperation_eGenericExceptions);
         this._EOperation_eContainingClass.ofType(this._EClass);
@@ -647,8 +623,8 @@ export class ecoreBase implements ILanguageBase {
         this._EOperation_eGenericExceptions.ofType(this._EGenericType);
         this._EPackage.extends = this._ENamedElement;
         this._EPackage.havingFeatures(this._EPackage_nsURI, this._EPackage_nsPrefix, this._EPackage_eFactoryInstance, this._EPackage_eClassifiers, this._EPackage_eSubpackages, this._EPackage_eSuperPackage);
-        this._EPackage_nsURI.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EPackage_nsPrefix.ofType(LionCore_builtinsBase.INSTANCE._String);
+        this._EPackage_nsURI.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EPackage_nsPrefix.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
         this._EPackage_eFactoryInstance.ofType(this._EFactory);
         this._EPackage_eClassifiers.ofType(this._EClassifier);
         this._EPackage_eSubpackages.ofType(this._EPackage);
@@ -658,43 +634,43 @@ export class ecoreBase implements ILanguageBase {
         this._EParameter_eOperation.ofType(this._EOperation);
         this._EReference.extends = this._EStructuralFeature;
         this._EReference.havingFeatures(this._EReference_ecorecontainment, this._EReference_container, this._EReference_resolveProxies, this._EReference_eOpposite, this._EReference_eReferenceType, this._EReference_eKeys);
-        this._EReference_ecorecontainment.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EReference_container.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EReference_resolveProxies.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EReference_ecorecontainment.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EReference_container.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EReference_resolveProxies.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
         this._EReference_eOpposite.ofType(this._EReference);
         this._EReference_eReferenceType.ofType(this._EClass);
         this._EReference_eKeys.ofType(this._EAttribute);
         this._EStringToStringMapEntry.havingFeatures(this._EStringToStringMapEntry_key, this._EStringToStringMapEntry_value);
-        this._EStringToStringMapEntry_key.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EStringToStringMapEntry_value.ofType(LionCore_builtinsBase.INSTANCE._String);
+        this._EStringToStringMapEntry_key.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EStringToStringMapEntry_value.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
         this._EStructuralFeature.extends = this._ETypedElement;
         this._EStructuralFeature.havingFeatures(this._EStructuralFeature_changeable, this._EStructuralFeature_volatile, this._EStructuralFeature_transient, this._EStructuralFeature_defaultValueLiteral, this._EStructuralFeature_defaultValue, this._EStructuralFeature_unsettable, this._EStructuralFeature_derived, this._EStructuralFeature_eContainingClass);
-        this._EStructuralFeature_changeable.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EStructuralFeature_volatile.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EStructuralFeature_transient.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EStructuralFeature_defaultValueLiteral.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EStructuralFeature_defaultValue.ofType(LionCore_builtinsBase.INSTANCE._String);
-        this._EStructuralFeature_unsettable.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._EStructuralFeature_derived.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EStructuralFeature_changeable.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EStructuralFeature_volatile.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EStructuralFeature_transient.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EStructuralFeature_defaultValueLiteral.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EStructuralFeature_defaultValue.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._String);
+        this._EStructuralFeature_unsettable.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._EStructuralFeature_derived.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
         this._EStructuralFeature_eContainingClass.ofType(this._EClass);
         this._ETypeParameter.extends = this._ENamedElement;
         this._ETypeParameter.havingFeatures(this._ETypeParameter_eBounds);
         this._ETypeParameter_eBounds.ofType(this._EGenericType);
         this._ETypedElement.extends = this._ENamedElement;
         this._ETypedElement.havingFeatures(this._ETypedElement_ordered, this._ETypedElement_unique, this._ETypedElement_lowerBound, this._ETypedElement_upperBound, this._ETypedElement_many, this._ETypedElement_required, this._ETypedElement_eType, this._ETypedElement_eGenericType);
-        this._ETypedElement_ordered.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._ETypedElement_unique.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._ETypedElement_lowerBound.ofType(LionCore_builtinsBase.INSTANCE._Integer);
-        this._ETypedElement_upperBound.ofType(LionCore_builtinsBase.INSTANCE._Integer);
-        this._ETypedElement_many.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
-        this._ETypedElement_required.ofType(LionCore_builtinsBase.INSTANCE._Boolean);
+        this._ETypedElement_ordered.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._ETypedElement_unique.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._ETypedElement_lowerBound.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Integer);
+        this._ETypedElement_upperBound.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Integer);
+        this._ETypedElement_many.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
+        this._ETypedElement_required.ofType($lwClassCore.LionCore_builtinsBase.INSTANCE._Boolean);
         this._ETypedElement_eType.ofType(this._EClassifier);
         this._ETypedElement_eGenericType.ofType(this._EGenericType);
         this._wiredUp = true;
     }
 
-    factory(receiveDelta?: DeltaReceiver): NodeBaseFactory {
-        return (classifier: Classifier, id: LionWebId) => {
+    factory(receiveDelta?: $lwClassCore.DeltaReceiver): $lwClassCore.NodeBaseFactory {
+        return (classifier: $lwCore.Classifier, id: $lwJson.LionWebId) => {
             switch (classifier.key) {
                 case this._EAnnotation.key: return EAnnotation.create(id, receiveDelta);
                 case this._EAttribute.key: return EAttribute.create(id, receiveDelta);
@@ -719,7 +695,7 @@ export class ecoreBase implements ILanguageBase {
         }
     }
 
-    enumLiteralFrom<EnumType>(enumerationLiteral: EnumerationLiteral): EnumType {
+    enumLiteralFrom<EnumType>(enumerationLiteral: $lwCore.EnumerationLiteral): EnumType {
         const {enumeration} = enumerationLiteral;
         const {language} = enumeration;
         throw new Error(`enumeration with key ${enumeration.key} is not known in language ${language.name} (key=${language.key}, version=${language.version})`);
@@ -729,9 +705,9 @@ export class ecoreBase implements ILanguageBase {
 }
 
 
-export abstract class EModelElement extends NodeBase {
+export abstract class EModelElement extends $lwClassCore.NodeBase {
 
-    private readonly _eAnnotations: RequiredMultiContainmentValueManager<EAnnotation>;
+    private readonly _eAnnotations: $lwClassCore.RequiredMultiContainmentValueManager<EAnnotation>;
     get eAnnotations(): EAnnotation[] {
         return this._eAnnotations.get();
     }
@@ -744,19 +720,22 @@ export abstract class EModelElement extends NodeBase {
     addEAnnotationsAtIndex(newValue: EAnnotation, index: number) {
         this._eAnnotations.insertAtIndex(newValue, index);
     }
-    moveEAnnotations(oldIndex: number, newIndex: number) {
-        this._eAnnotations.move(oldIndex, newIndex);
-    }
     replaceEAnnotationsAtIndex(movedChild: EAnnotation, newIndex: number) {
         this._eAnnotations.replaceAtIndex(movedChild, newIndex);
     }
-
-    protected constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._eAnnotations = new RequiredMultiContainmentValueManager<EAnnotation>(ecoreBase.INSTANCE.EModelElement_eAnnotations, this);
+    moveEAnnotations(oldIndex: number, indexOffset: number) {
+        this._eAnnotations.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAnnotations(oldIndex: number, indexOffset: number) {
+        this._eAnnotations.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    protected constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._eAnnotations = new $lwClassCore.RequiredMultiContainmentValueManager<EAnnotation>(ecoreBase.INSTANCE.EModelElement_eAnnotations, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EModelElement_eAnnotations.key) {
             return this._eAnnotations;
         }
@@ -765,11 +744,11 @@ export abstract class EModelElement extends NodeBase {
 }
 
 export class EAnnotation extends EModelElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EAnnotation {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EAnnotation {
         return new EAnnotation(ecoreBase.INSTANCE.EAnnotation, id, receiveDelta, parentInfo);
     }
 
-    private readonly _source: RequiredPropertyValueManager<string>;
+    private readonly _source: $lwClassCore.RequiredPropertyValueManager<string>;
     get source(): string {
         return this._source.get();
     }
@@ -777,7 +756,7 @@ export class EAnnotation extends EModelElement {
         this._source.set(newValue);
     }
 
-    private readonly _details: RequiredMultiContainmentValueManager<EStringToStringMapEntry>;
+    private readonly _details: $lwClassCore.RequiredMultiContainmentValueManager<EStringToStringMapEntry>;
     get details(): EStringToStringMapEntry[] {
         return this._details.get();
     }
@@ -790,14 +769,17 @@ export class EAnnotation extends EModelElement {
     addDetailsAtIndex(newValue: EStringToStringMapEntry, index: number) {
         this._details.insertAtIndex(newValue, index);
     }
-    moveDetails(oldIndex: number, newIndex: number) {
-        this._details.move(oldIndex, newIndex);
-    }
     replaceDetailsAtIndex(movedChild: EStringToStringMapEntry, newIndex: number) {
         this._details.replaceAtIndex(movedChild, newIndex);
     }
+    moveDetails(oldIndex: number, indexOffset: number) {
+        this._details.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceDetails(oldIndex: number, indexOffset: number) {
+        this._details.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eModelElement: RequiredMultiContainmentValueManager<EModelElement>;
+    private readonly _eModelElement: $lwClassCore.RequiredMultiContainmentValueManager<EModelElement>;
     get eModelElement(): EModelElement[] {
         return this._eModelElement.get();
     }
@@ -810,14 +792,17 @@ export class EAnnotation extends EModelElement {
     addEModelElementAtIndex(newValue: EModelElement, index: number) {
         this._eModelElement.insertAtIndex(newValue, index);
     }
-    moveEModelElement(oldIndex: number, newIndex: number) {
-        this._eModelElement.move(oldIndex, newIndex);
-    }
     replaceEModelElementAtIndex(movedChild: EModelElement, newIndex: number) {
         this._eModelElement.replaceAtIndex(movedChild, newIndex);
     }
+    moveEModelElement(oldIndex: number, indexOffset: number) {
+        this._eModelElement.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEModelElement(oldIndex: number, indexOffset: number) {
+        this._eModelElement.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _contents: RequiredMultiContainmentValueManager<EObject>;
+    private readonly _contents: $lwClassCore.RequiredMultiContainmentValueManager<EObject>;
     get contents(): EObject[] {
         return this._contents.get();
     }
@@ -830,14 +815,17 @@ export class EAnnotation extends EModelElement {
     addContentsAtIndex(newValue: EObject, index: number) {
         this._contents.insertAtIndex(newValue, index);
     }
-    moveContents(oldIndex: number, newIndex: number) {
-        this._contents.move(oldIndex, newIndex);
-    }
     replaceContentsAtIndex(movedChild: EObject, newIndex: number) {
         this._contents.replaceAtIndex(movedChild, newIndex);
     }
+    moveContents(oldIndex: number, indexOffset: number) {
+        this._contents.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceContents(oldIndex: number, indexOffset: number) {
+        this._contents.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _references: RequiredMultiContainmentValueManager<EObject>;
+    private readonly _references: $lwClassCore.RequiredMultiContainmentValueManager<EObject>;
     get references(): EObject[] {
         return this._references.get();
     }
@@ -850,30 +838,33 @@ export class EAnnotation extends EModelElement {
     addReferencesAtIndex(newValue: EObject, index: number) {
         this._references.insertAtIndex(newValue, index);
     }
-    moveReferences(oldIndex: number, newIndex: number) {
-        this._references.move(oldIndex, newIndex);
-    }
     replaceReferencesAtIndex(movedChild: EObject, newIndex: number) {
         this._references.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._source = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EAnnotation_source, this);
-        this._details = new RequiredMultiContainmentValueManager<EStringToStringMapEntry>(ecoreBase.INSTANCE.EAnnotation_details, this);
-        this._eModelElement = new RequiredMultiContainmentValueManager<EModelElement>(ecoreBase.INSTANCE.EAnnotation_eModelElement, this);
-        this._contents = new RequiredMultiContainmentValueManager<EObject>(ecoreBase.INSTANCE.EAnnotation_contents, this);
-        this._references = new RequiredMultiContainmentValueManager<EObject>(ecoreBase.INSTANCE.EAnnotation_references, this);
+    moveReferences(oldIndex: number, indexOffset: number) {
+        this._references.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceReferences(oldIndex: number, indexOffset: number) {
+        this._references.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._source = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EAnnotation_source, this);
+        this._details = new $lwClassCore.RequiredMultiContainmentValueManager<EStringToStringMapEntry>(ecoreBase.INSTANCE.EAnnotation_details, this);
+        this._eModelElement = new $lwClassCore.RequiredMultiContainmentValueManager<EModelElement>(ecoreBase.INSTANCE.EAnnotation_eModelElement, this);
+        this._contents = new $lwClassCore.RequiredMultiContainmentValueManager<EObject>(ecoreBase.INSTANCE.EAnnotation_contents, this);
+        this._references = new $lwClassCore.RequiredMultiContainmentValueManager<EObject>(ecoreBase.INSTANCE.EAnnotation_references, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         if (property.key === ecoreBase.INSTANCE.EAnnotation_source.key) {
             return this._source;
         }
         return super.getPropertyValueManager(property);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EAnnotation_details.key: return this._details;
             case ecoreBase.INSTANCE.EAnnotation_eModelElement.key: return this._eModelElement;
@@ -886,7 +877,7 @@ export class EAnnotation extends EModelElement {
 
 export abstract class ENamedElement extends EModelElement {
 
-    private readonly _name: RequiredPropertyValueManager<string>;
+    private readonly _name: $lwClassCore.RequiredPropertyValueManager<string>;
     get name(): string {
         return this._name.get();
     }
@@ -894,12 +885,12 @@ export abstract class ENamedElement extends EModelElement {
         this._name.set(newValue);
     }
 
-    protected constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
+    protected constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
         super(classifier, id, receiveDelta, parentInfo);
-        this._name = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.ENamedElement_name, this);
+        this._name = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.ENamedElement_name, this);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         if (property.key === ecoreBase.INSTANCE.ENamedElement_name.key) {
             return this._name;
         }
@@ -909,7 +900,7 @@ export abstract class ENamedElement extends EModelElement {
 
 export abstract class ETypedElement extends ENamedElement {
 
-    private readonly _ordered: RequiredPropertyValueManager<boolean>;
+    private readonly _ordered: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get ordered(): boolean {
         return this._ordered.get();
     }
@@ -917,7 +908,7 @@ export abstract class ETypedElement extends ENamedElement {
         this._ordered.set(newValue);
     }
 
-    private readonly _unique: RequiredPropertyValueManager<boolean>;
+    private readonly _unique: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get unique(): boolean {
         return this._unique.get();
     }
@@ -925,7 +916,7 @@ export abstract class ETypedElement extends ENamedElement {
         this._unique.set(newValue);
     }
 
-    private readonly _lowerBound: RequiredPropertyValueManager<number>;
+    private readonly _lowerBound: $lwClassCore.RequiredPropertyValueManager<number>;
     get lowerBound(): number {
         return this._lowerBound.get();
     }
@@ -933,7 +924,7 @@ export abstract class ETypedElement extends ENamedElement {
         this._lowerBound.set(newValue);
     }
 
-    private readonly _upperBound: RequiredPropertyValueManager<number>;
+    private readonly _upperBound: $lwClassCore.RequiredPropertyValueManager<number>;
     get upperBound(): number {
         return this._upperBound.get();
     }
@@ -941,7 +932,7 @@ export abstract class ETypedElement extends ENamedElement {
         this._upperBound.set(newValue);
     }
 
-    private readonly _many: RequiredPropertyValueManager<boolean>;
+    private readonly _many: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get many(): boolean {
         return this._many.get();
     }
@@ -949,7 +940,7 @@ export abstract class ETypedElement extends ENamedElement {
         this._many.set(newValue);
     }
 
-    private readonly _required: RequiredPropertyValueManager<boolean>;
+    private readonly _required: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get required(): boolean {
         return this._required.get();
     }
@@ -957,7 +948,7 @@ export abstract class ETypedElement extends ENamedElement {
         this._required.set(newValue);
     }
 
-    private readonly _eType: RequiredMultiContainmentValueManager<EClassifier>;
+    private readonly _eType: $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>;
     get eType(): EClassifier[] {
         return this._eType.get();
     }
@@ -970,14 +961,17 @@ export abstract class ETypedElement extends ENamedElement {
     addETypeAtIndex(newValue: EClassifier, index: number) {
         this._eType.insertAtIndex(newValue, index);
     }
-    moveEType(oldIndex: number, newIndex: number) {
-        this._eType.move(oldIndex, newIndex);
-    }
     replaceETypeAtIndex(movedChild: EClassifier, newIndex: number) {
         this._eType.replaceAtIndex(movedChild, newIndex);
     }
+    moveEType(oldIndex: number, indexOffset: number) {
+        this._eType.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEType(oldIndex: number, indexOffset: number) {
+        this._eType.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eGenericType: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eGenericType: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eGenericType(): EGenericType[] {
         return this._eGenericType.get();
     }
@@ -990,26 +984,29 @@ export abstract class ETypedElement extends ENamedElement {
     addEGenericTypeAtIndex(newValue: EGenericType, index: number) {
         this._eGenericType.insertAtIndex(newValue, index);
     }
-    moveEGenericType(oldIndex: number, newIndex: number) {
-        this._eGenericType.move(oldIndex, newIndex);
-    }
     replaceEGenericTypeAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eGenericType.replaceAtIndex(movedChild, newIndex);
     }
-
-    protected constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._ordered = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_ordered, this);
-        this._unique = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_unique, this);
-        this._lowerBound = new RequiredPropertyValueManager<number>(ecoreBase.INSTANCE.ETypedElement_lowerBound, this);
-        this._upperBound = new RequiredPropertyValueManager<number>(ecoreBase.INSTANCE.ETypedElement_upperBound, this);
-        this._many = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_many, this);
-        this._required = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_required, this);
-        this._eType = new RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.ETypedElement_eType, this);
-        this._eGenericType = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.ETypedElement_eGenericType, this);
+    moveEGenericType(oldIndex: number, indexOffset: number) {
+        this._eGenericType.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEGenericType(oldIndex: number, indexOffset: number) {
+        this._eGenericType.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    protected constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._ordered = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_ordered, this);
+        this._unique = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_unique, this);
+        this._lowerBound = new $lwClassCore.RequiredPropertyValueManager<number>(ecoreBase.INSTANCE.ETypedElement_lowerBound, this);
+        this._upperBound = new $lwClassCore.RequiredPropertyValueManager<number>(ecoreBase.INSTANCE.ETypedElement_upperBound, this);
+        this._many = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_many, this);
+        this._required = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.ETypedElement_required, this);
+        this._eType = new $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.ETypedElement_eType, this);
+        this._eGenericType = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.ETypedElement_eGenericType, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.ETypedElement_ordered.key: return this._ordered;
             case ecoreBase.INSTANCE.ETypedElement_unique.key: return this._unique;
@@ -1021,7 +1018,7 @@ export abstract class ETypedElement extends ENamedElement {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.ETypedElement_eType.key: return this._eType;
             case ecoreBase.INSTANCE.ETypedElement_eGenericType.key: return this._eGenericType;
@@ -1032,7 +1029,7 @@ export abstract class ETypedElement extends ENamedElement {
 
 export abstract class EStructuralFeature extends ETypedElement {
 
-    private readonly _changeable: RequiredPropertyValueManager<boolean>;
+    private readonly _changeable: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get changeable(): boolean {
         return this._changeable.get();
     }
@@ -1040,7 +1037,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._changeable.set(newValue);
     }
 
-    private readonly _volatile: RequiredPropertyValueManager<boolean>;
+    private readonly _volatile: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get volatile(): boolean {
         return this._volatile.get();
     }
@@ -1048,7 +1045,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._volatile.set(newValue);
     }
 
-    private readonly _transient: RequiredPropertyValueManager<boolean>;
+    private readonly _transient: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get transient(): boolean {
         return this._transient.get();
     }
@@ -1056,7 +1053,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._transient.set(newValue);
     }
 
-    private readonly _defaultValueLiteral: RequiredPropertyValueManager<string>;
+    private readonly _defaultValueLiteral: $lwClassCore.RequiredPropertyValueManager<string>;
     get defaultValueLiteral(): string {
         return this._defaultValueLiteral.get();
     }
@@ -1064,7 +1061,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._defaultValueLiteral.set(newValue);
     }
 
-    private readonly _defaultValue: RequiredPropertyValueManager<string>;
+    private readonly _defaultValue: $lwClassCore.RequiredPropertyValueManager<string>;
     get defaultValue(): string {
         return this._defaultValue.get();
     }
@@ -1072,7 +1069,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._defaultValue.set(newValue);
     }
 
-    private readonly _unsettable: RequiredPropertyValueManager<boolean>;
+    private readonly _unsettable: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get unsettable(): boolean {
         return this._unsettable.get();
     }
@@ -1080,7 +1077,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._unsettable.set(newValue);
     }
 
-    private readonly _derived: RequiredPropertyValueManager<boolean>;
+    private readonly _derived: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get derived(): boolean {
         return this._derived.get();
     }
@@ -1088,7 +1085,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         this._derived.set(newValue);
     }
 
-    private readonly _eContainingClass: RequiredMultiContainmentValueManager<EClass>;
+    private readonly _eContainingClass: $lwClassCore.RequiredMultiContainmentValueManager<EClass>;
     get eContainingClass(): EClass[] {
         return this._eContainingClass.get();
     }
@@ -1101,26 +1098,29 @@ export abstract class EStructuralFeature extends ETypedElement {
     addEContainingClassAtIndex(newValue: EClass, index: number) {
         this._eContainingClass.insertAtIndex(newValue, index);
     }
-    moveEContainingClass(oldIndex: number, newIndex: number) {
-        this._eContainingClass.move(oldIndex, newIndex);
-    }
     replaceEContainingClassAtIndex(movedChild: EClass, newIndex: number) {
         this._eContainingClass.replaceAtIndex(movedChild, newIndex);
     }
-
-    protected constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._changeable = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_changeable, this);
-        this._volatile = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_volatile, this);
-        this._transient = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_transient, this);
-        this._defaultValueLiteral = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStructuralFeature_defaultValueLiteral, this);
-        this._defaultValue = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStructuralFeature_defaultValue, this);
-        this._unsettable = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_unsettable, this);
-        this._derived = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_derived, this);
-        this._eContainingClass = new RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EStructuralFeature_eContainingClass, this);
+    moveEContainingClass(oldIndex: number, indexOffset: number) {
+        this._eContainingClass.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEContainingClass(oldIndex: number, indexOffset: number) {
+        this._eContainingClass.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    protected constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._changeable = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_changeable, this);
+        this._volatile = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_volatile, this);
+        this._transient = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_transient, this);
+        this._defaultValueLiteral = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStructuralFeature_defaultValueLiteral, this);
+        this._defaultValue = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStructuralFeature_defaultValue, this);
+        this._unsettable = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_unsettable, this);
+        this._derived = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EStructuralFeature_derived, this);
+        this._eContainingClass = new $lwClassCore.RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EStructuralFeature_eContainingClass, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EStructuralFeature_changeable.key: return this._changeable;
             case ecoreBase.INSTANCE.EStructuralFeature_volatile.key: return this._volatile;
@@ -1133,7 +1133,7 @@ export abstract class EStructuralFeature extends ETypedElement {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EStructuralFeature_eContainingClass.key) {
             return this._eContainingClass;
         }
@@ -1142,11 +1142,11 @@ export abstract class EStructuralFeature extends ETypedElement {
 }
 
 export class EAttribute extends EStructuralFeature {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EAttribute {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EAttribute {
         return new EAttribute(ecoreBase.INSTANCE.EAttribute, id, receiveDelta, parentInfo);
     }
 
-    private readonly _iD: RequiredPropertyValueManager<boolean>;
+    private readonly _iD: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get iD(): boolean {
         return this._iD.get();
     }
@@ -1154,7 +1154,7 @@ export class EAttribute extends EStructuralFeature {
         this._iD.set(newValue);
     }
 
-    private readonly _eAttributeType: RequiredMultiContainmentValueManager<EDataType>;
+    private readonly _eAttributeType: $lwClassCore.RequiredMultiContainmentValueManager<EDataType>;
     get eAttributeType(): EDataType[] {
         return this._eAttributeType.get();
     }
@@ -1167,27 +1167,30 @@ export class EAttribute extends EStructuralFeature {
     addEAttributeTypeAtIndex(newValue: EDataType, index: number) {
         this._eAttributeType.insertAtIndex(newValue, index);
     }
-    moveEAttributeType(oldIndex: number, newIndex: number) {
-        this._eAttributeType.move(oldIndex, newIndex);
-    }
     replaceEAttributeTypeAtIndex(movedChild: EDataType, newIndex: number) {
         this._eAttributeType.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._iD = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EAttribute_iD, this);
-        this._eAttributeType = new RequiredMultiContainmentValueManager<EDataType>(ecoreBase.INSTANCE.EAttribute_eAttributeType, this);
+    moveEAttributeType(oldIndex: number, indexOffset: number) {
+        this._eAttributeType.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAttributeType(oldIndex: number, indexOffset: number) {
+        this._eAttributeType.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._iD = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EAttribute_iD, this);
+        this._eAttributeType = new $lwClassCore.RequiredMultiContainmentValueManager<EDataType>(ecoreBase.INSTANCE.EAttribute_eAttributeType, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         if (property.key === ecoreBase.INSTANCE.EAttribute_iD.key) {
             return this._iD;
         }
         return super.getPropertyValueManager(property);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EAttribute_eAttributeType.key) {
             return this._eAttributeType;
         }
@@ -1197,7 +1200,7 @@ export class EAttribute extends EStructuralFeature {
 
 export abstract class EClassifier extends ENamedElement {
 
-    private readonly _instanceClassName: RequiredPropertyValueManager<string>;
+    private readonly _instanceClassName: $lwClassCore.RequiredPropertyValueManager<string>;
     get instanceClassName(): string {
         return this._instanceClassName.get();
     }
@@ -1205,7 +1208,7 @@ export abstract class EClassifier extends ENamedElement {
         this._instanceClassName.set(newValue);
     }
 
-    private readonly _instanceClass: RequiredPropertyValueManager<string>;
+    private readonly _instanceClass: $lwClassCore.RequiredPropertyValueManager<string>;
     get instanceClass(): string {
         return this._instanceClass.get();
     }
@@ -1213,7 +1216,7 @@ export abstract class EClassifier extends ENamedElement {
         this._instanceClass.set(newValue);
     }
 
-    private readonly _defaultValue: RequiredPropertyValueManager<string>;
+    private readonly _defaultValue: $lwClassCore.RequiredPropertyValueManager<string>;
     get defaultValue(): string {
         return this._defaultValue.get();
     }
@@ -1221,7 +1224,7 @@ export abstract class EClassifier extends ENamedElement {
         this._defaultValue.set(newValue);
     }
 
-    private readonly _instanceTypeName: RequiredPropertyValueManager<string>;
+    private readonly _instanceTypeName: $lwClassCore.RequiredPropertyValueManager<string>;
     get instanceTypeName(): string {
         return this._instanceTypeName.get();
     }
@@ -1229,7 +1232,7 @@ export abstract class EClassifier extends ENamedElement {
         this._instanceTypeName.set(newValue);
     }
 
-    private readonly _ePackage: RequiredMultiContainmentValueManager<EPackage>;
+    private readonly _ePackage: $lwClassCore.RequiredMultiContainmentValueManager<EPackage>;
     get ePackage(): EPackage[] {
         return this._ePackage.get();
     }
@@ -1242,14 +1245,17 @@ export abstract class EClassifier extends ENamedElement {
     addEPackageAtIndex(newValue: EPackage, index: number) {
         this._ePackage.insertAtIndex(newValue, index);
     }
-    moveEPackage(oldIndex: number, newIndex: number) {
-        this._ePackage.move(oldIndex, newIndex);
-    }
     replaceEPackageAtIndex(movedChild: EPackage, newIndex: number) {
         this._ePackage.replaceAtIndex(movedChild, newIndex);
     }
+    moveEPackage(oldIndex: number, indexOffset: number) {
+        this._ePackage.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEPackage(oldIndex: number, indexOffset: number) {
+        this._ePackage.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eTypeParameters: RequiredMultiContainmentValueManager<ETypeParameter>;
+    private readonly _eTypeParameters: $lwClassCore.RequiredMultiContainmentValueManager<ETypeParameter>;
     get eTypeParameters(): ETypeParameter[] {
         return this._eTypeParameters.get();
     }
@@ -1262,24 +1268,27 @@ export abstract class EClassifier extends ENamedElement {
     addETypeParametersAtIndex(newValue: ETypeParameter, index: number) {
         this._eTypeParameters.insertAtIndex(newValue, index);
     }
-    moveETypeParameters(oldIndex: number, newIndex: number) {
-        this._eTypeParameters.move(oldIndex, newIndex);
-    }
     replaceETypeParametersAtIndex(movedChild: ETypeParameter, newIndex: number) {
         this._eTypeParameters.replaceAtIndex(movedChild, newIndex);
     }
-
-    protected constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._instanceClassName = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_instanceClassName, this);
-        this._instanceClass = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_instanceClass, this);
-        this._defaultValue = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_defaultValue, this);
-        this._instanceTypeName = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_instanceTypeName, this);
-        this._ePackage = new RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EClassifier_ePackage, this);
-        this._eTypeParameters = new RequiredMultiContainmentValueManager<ETypeParameter>(ecoreBase.INSTANCE.EClassifier_eTypeParameters, this);
+    moveETypeParameters(oldIndex: number, indexOffset: number) {
+        this._eTypeParameters.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceETypeParameters(oldIndex: number, indexOffset: number) {
+        this._eTypeParameters.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    protected constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._instanceClassName = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_instanceClassName, this);
+        this._instanceClass = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_instanceClass, this);
+        this._defaultValue = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_defaultValue, this);
+        this._instanceTypeName = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EClassifier_instanceTypeName, this);
+        this._ePackage = new $lwClassCore.RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EClassifier_ePackage, this);
+        this._eTypeParameters = new $lwClassCore.RequiredMultiContainmentValueManager<ETypeParameter>(ecoreBase.INSTANCE.EClassifier_eTypeParameters, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EClassifier_instanceClassName.key: return this._instanceClassName;
             case ecoreBase.INSTANCE.EClassifier_instanceClass.key: return this._instanceClass;
@@ -1289,7 +1298,7 @@ export abstract class EClassifier extends ENamedElement {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EClassifier_ePackage.key: return this._ePackage;
             case ecoreBase.INSTANCE.EClassifier_eTypeParameters.key: return this._eTypeParameters;
@@ -1299,11 +1308,11 @@ export abstract class EClassifier extends ENamedElement {
 }
 
 export class EClass extends EClassifier {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EClass {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EClass {
         return new EClass(ecoreBase.INSTANCE.EClass, id, receiveDelta, parentInfo);
     }
 
-    private readonly _abstract: RequiredPropertyValueManager<boolean>;
+    private readonly _abstract: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get abstract(): boolean {
         return this._abstract.get();
     }
@@ -1311,7 +1320,7 @@ export class EClass extends EClassifier {
         this._abstract.set(newValue);
     }
 
-    private readonly _interface: RequiredPropertyValueManager<boolean>;
+    private readonly _interface: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get interface(): boolean {
         return this._interface.get();
     }
@@ -1319,7 +1328,7 @@ export class EClass extends EClassifier {
         this._interface.set(newValue);
     }
 
-    private readonly _eSuperTypes: RequiredMultiContainmentValueManager<EClass>;
+    private readonly _eSuperTypes: $lwClassCore.RequiredMultiContainmentValueManager<EClass>;
     get eSuperTypes(): EClass[] {
         return this._eSuperTypes.get();
     }
@@ -1332,14 +1341,17 @@ export class EClass extends EClassifier {
     addESuperTypesAtIndex(newValue: EClass, index: number) {
         this._eSuperTypes.insertAtIndex(newValue, index);
     }
-    moveESuperTypes(oldIndex: number, newIndex: number) {
-        this._eSuperTypes.move(oldIndex, newIndex);
-    }
     replaceESuperTypesAtIndex(movedChild: EClass, newIndex: number) {
         this._eSuperTypes.replaceAtIndex(movedChild, newIndex);
     }
+    moveESuperTypes(oldIndex: number, indexOffset: number) {
+        this._eSuperTypes.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceESuperTypes(oldIndex: number, indexOffset: number) {
+        this._eSuperTypes.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eOperations: RequiredMultiContainmentValueManager<EOperation>;
+    private readonly _eOperations: $lwClassCore.RequiredMultiContainmentValueManager<EOperation>;
     get eOperations(): EOperation[] {
         return this._eOperations.get();
     }
@@ -1352,14 +1364,17 @@ export class EClass extends EClassifier {
     addEOperationsAtIndex(newValue: EOperation, index: number) {
         this._eOperations.insertAtIndex(newValue, index);
     }
-    moveEOperations(oldIndex: number, newIndex: number) {
-        this._eOperations.move(oldIndex, newIndex);
-    }
     replaceEOperationsAtIndex(movedChild: EOperation, newIndex: number) {
         this._eOperations.replaceAtIndex(movedChild, newIndex);
     }
+    moveEOperations(oldIndex: number, indexOffset: number) {
+        this._eOperations.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEOperations(oldIndex: number, indexOffset: number) {
+        this._eOperations.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllAttributes: RequiredMultiContainmentValueManager<EAttribute>;
+    private readonly _eAllAttributes: $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>;
     get eAllAttributes(): EAttribute[] {
         return this._eAllAttributes.get();
     }
@@ -1372,14 +1387,17 @@ export class EClass extends EClassifier {
     addEAllAttributesAtIndex(newValue: EAttribute, index: number) {
         this._eAllAttributes.insertAtIndex(newValue, index);
     }
-    moveEAllAttributes(oldIndex: number, newIndex: number) {
-        this._eAllAttributes.move(oldIndex, newIndex);
-    }
     replaceEAllAttributesAtIndex(movedChild: EAttribute, newIndex: number) {
         this._eAllAttributes.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAllAttributes(oldIndex: number, indexOffset: number) {
+        this._eAllAttributes.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllAttributes(oldIndex: number, indexOffset: number) {
+        this._eAllAttributes.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllReferences: RequiredMultiContainmentValueManager<EReference>;
+    private readonly _eAllReferences: $lwClassCore.RequiredMultiContainmentValueManager<EReference>;
     get eAllReferences(): EReference[] {
         return this._eAllReferences.get();
     }
@@ -1392,14 +1410,17 @@ export class EClass extends EClassifier {
     addEAllReferencesAtIndex(newValue: EReference, index: number) {
         this._eAllReferences.insertAtIndex(newValue, index);
     }
-    moveEAllReferences(oldIndex: number, newIndex: number) {
-        this._eAllReferences.move(oldIndex, newIndex);
-    }
     replaceEAllReferencesAtIndex(movedChild: EReference, newIndex: number) {
         this._eAllReferences.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAllReferences(oldIndex: number, indexOffset: number) {
+        this._eAllReferences.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllReferences(oldIndex: number, indexOffset: number) {
+        this._eAllReferences.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eReferences: RequiredMultiContainmentValueManager<EReference>;
+    private readonly _eReferences: $lwClassCore.RequiredMultiContainmentValueManager<EReference>;
     get eReferences(): EReference[] {
         return this._eReferences.get();
     }
@@ -1412,14 +1433,17 @@ export class EClass extends EClassifier {
     addEReferencesAtIndex(newValue: EReference, index: number) {
         this._eReferences.insertAtIndex(newValue, index);
     }
-    moveEReferences(oldIndex: number, newIndex: number) {
-        this._eReferences.move(oldIndex, newIndex);
-    }
     replaceEReferencesAtIndex(movedChild: EReference, newIndex: number) {
         this._eReferences.replaceAtIndex(movedChild, newIndex);
     }
+    moveEReferences(oldIndex: number, indexOffset: number) {
+        this._eReferences.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEReferences(oldIndex: number, indexOffset: number) {
+        this._eReferences.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAttributes: RequiredMultiContainmentValueManager<EAttribute>;
+    private readonly _eAttributes: $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>;
     get eAttributes(): EAttribute[] {
         return this._eAttributes.get();
     }
@@ -1432,14 +1456,17 @@ export class EClass extends EClassifier {
     addEAttributesAtIndex(newValue: EAttribute, index: number) {
         this._eAttributes.insertAtIndex(newValue, index);
     }
-    moveEAttributes(oldIndex: number, newIndex: number) {
-        this._eAttributes.move(oldIndex, newIndex);
-    }
     replaceEAttributesAtIndex(movedChild: EAttribute, newIndex: number) {
         this._eAttributes.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAttributes(oldIndex: number, indexOffset: number) {
+        this._eAttributes.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAttributes(oldIndex: number, indexOffset: number) {
+        this._eAttributes.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllContainments: RequiredMultiContainmentValueManager<EReference>;
+    private readonly _eAllContainments: $lwClassCore.RequiredMultiContainmentValueManager<EReference>;
     get eAllContainments(): EReference[] {
         return this._eAllContainments.get();
     }
@@ -1452,14 +1479,17 @@ export class EClass extends EClassifier {
     addEAllContainmentsAtIndex(newValue: EReference, index: number) {
         this._eAllContainments.insertAtIndex(newValue, index);
     }
-    moveEAllContainments(oldIndex: number, newIndex: number) {
-        this._eAllContainments.move(oldIndex, newIndex);
-    }
     replaceEAllContainmentsAtIndex(movedChild: EReference, newIndex: number) {
         this._eAllContainments.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAllContainments(oldIndex: number, indexOffset: number) {
+        this._eAllContainments.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllContainments(oldIndex: number, indexOffset: number) {
+        this._eAllContainments.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllOperations: RequiredMultiContainmentValueManager<EOperation>;
+    private readonly _eAllOperations: $lwClassCore.RequiredMultiContainmentValueManager<EOperation>;
     get eAllOperations(): EOperation[] {
         return this._eAllOperations.get();
     }
@@ -1472,14 +1502,17 @@ export class EClass extends EClassifier {
     addEAllOperationsAtIndex(newValue: EOperation, index: number) {
         this._eAllOperations.insertAtIndex(newValue, index);
     }
-    moveEAllOperations(oldIndex: number, newIndex: number) {
-        this._eAllOperations.move(oldIndex, newIndex);
-    }
     replaceEAllOperationsAtIndex(movedChild: EOperation, newIndex: number) {
         this._eAllOperations.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAllOperations(oldIndex: number, indexOffset: number) {
+        this._eAllOperations.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllOperations(oldIndex: number, indexOffset: number) {
+        this._eAllOperations.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllStructuralFeatures: RequiredMultiContainmentValueManager<EStructuralFeature>;
+    private readonly _eAllStructuralFeatures: $lwClassCore.RequiredMultiContainmentValueManager<EStructuralFeature>;
     get eAllStructuralFeatures(): EStructuralFeature[] {
         return this._eAllStructuralFeatures.get();
     }
@@ -1492,14 +1525,17 @@ export class EClass extends EClassifier {
     addEAllStructuralFeaturesAtIndex(newValue: EStructuralFeature, index: number) {
         this._eAllStructuralFeatures.insertAtIndex(newValue, index);
     }
-    moveEAllStructuralFeatures(oldIndex: number, newIndex: number) {
-        this._eAllStructuralFeatures.move(oldIndex, newIndex);
-    }
     replaceEAllStructuralFeaturesAtIndex(movedChild: EStructuralFeature, newIndex: number) {
         this._eAllStructuralFeatures.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAllStructuralFeatures(oldIndex: number, indexOffset: number) {
+        this._eAllStructuralFeatures.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllStructuralFeatures(oldIndex: number, indexOffset: number) {
+        this._eAllStructuralFeatures.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllSuperTypes: RequiredMultiContainmentValueManager<EClass>;
+    private readonly _eAllSuperTypes: $lwClassCore.RequiredMultiContainmentValueManager<EClass>;
     get eAllSuperTypes(): EClass[] {
         return this._eAllSuperTypes.get();
     }
@@ -1512,14 +1548,17 @@ export class EClass extends EClassifier {
     addEAllSuperTypesAtIndex(newValue: EClass, index: number) {
         this._eAllSuperTypes.insertAtIndex(newValue, index);
     }
-    moveEAllSuperTypes(oldIndex: number, newIndex: number) {
-        this._eAllSuperTypes.move(oldIndex, newIndex);
-    }
     replaceEAllSuperTypesAtIndex(movedChild: EClass, newIndex: number) {
         this._eAllSuperTypes.replaceAtIndex(movedChild, newIndex);
     }
+    moveEAllSuperTypes(oldIndex: number, indexOffset: number) {
+        this._eAllSuperTypes.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllSuperTypes(oldIndex: number, indexOffset: number) {
+        this._eAllSuperTypes.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eIDAttribute: RequiredMultiContainmentValueManager<EAttribute>;
+    private readonly _eIDAttribute: $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>;
     get eIDAttribute(): EAttribute[] {
         return this._eIDAttribute.get();
     }
@@ -1532,14 +1571,17 @@ export class EClass extends EClassifier {
     addEIDAttributeAtIndex(newValue: EAttribute, index: number) {
         this._eIDAttribute.insertAtIndex(newValue, index);
     }
-    moveEIDAttribute(oldIndex: number, newIndex: number) {
-        this._eIDAttribute.move(oldIndex, newIndex);
-    }
     replaceEIDAttributeAtIndex(movedChild: EAttribute, newIndex: number) {
         this._eIDAttribute.replaceAtIndex(movedChild, newIndex);
     }
+    moveEIDAttribute(oldIndex: number, indexOffset: number) {
+        this._eIDAttribute.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEIDAttribute(oldIndex: number, indexOffset: number) {
+        this._eIDAttribute.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eStructuralFeatures: RequiredMultiContainmentValueManager<EStructuralFeature>;
+    private readonly _eStructuralFeatures: $lwClassCore.RequiredMultiContainmentValueManager<EStructuralFeature>;
     get eStructuralFeatures(): EStructuralFeature[] {
         return this._eStructuralFeatures.get();
     }
@@ -1552,14 +1594,17 @@ export class EClass extends EClassifier {
     addEStructuralFeaturesAtIndex(newValue: EStructuralFeature, index: number) {
         this._eStructuralFeatures.insertAtIndex(newValue, index);
     }
-    moveEStructuralFeatures(oldIndex: number, newIndex: number) {
-        this._eStructuralFeatures.move(oldIndex, newIndex);
-    }
     replaceEStructuralFeaturesAtIndex(movedChild: EStructuralFeature, newIndex: number) {
         this._eStructuralFeatures.replaceAtIndex(movedChild, newIndex);
     }
+    moveEStructuralFeatures(oldIndex: number, indexOffset: number) {
+        this._eStructuralFeatures.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEStructuralFeatures(oldIndex: number, indexOffset: number) {
+        this._eStructuralFeatures.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eGenericSuperTypes: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eGenericSuperTypes: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eGenericSuperTypes(): EGenericType[] {
         return this._eGenericSuperTypes.get();
     }
@@ -1572,14 +1617,17 @@ export class EClass extends EClassifier {
     addEGenericSuperTypesAtIndex(newValue: EGenericType, index: number) {
         this._eGenericSuperTypes.insertAtIndex(newValue, index);
     }
-    moveEGenericSuperTypes(oldIndex: number, newIndex: number) {
-        this._eGenericSuperTypes.move(oldIndex, newIndex);
-    }
     replaceEGenericSuperTypesAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eGenericSuperTypes.replaceAtIndex(movedChild, newIndex);
     }
+    moveEGenericSuperTypes(oldIndex: number, indexOffset: number) {
+        this._eGenericSuperTypes.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEGenericSuperTypes(oldIndex: number, indexOffset: number) {
+        this._eGenericSuperTypes.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eAllGenericSuperTypes: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eAllGenericSuperTypes: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eAllGenericSuperTypes(): EGenericType[] {
         return this._eAllGenericSuperTypes.get();
     }
@@ -1592,34 +1640,37 @@ export class EClass extends EClassifier {
     addEAllGenericSuperTypesAtIndex(newValue: EGenericType, index: number) {
         this._eAllGenericSuperTypes.insertAtIndex(newValue, index);
     }
-    moveEAllGenericSuperTypes(oldIndex: number, newIndex: number) {
-        this._eAllGenericSuperTypes.move(oldIndex, newIndex);
-    }
     replaceEAllGenericSuperTypesAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eAllGenericSuperTypes.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._abstract = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EClass_abstract, this);
-        this._interface = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EClass_interface, this);
-        this._eSuperTypes = new RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EClass_eSuperTypes, this);
-        this._eOperations = new RequiredMultiContainmentValueManager<EOperation>(ecoreBase.INSTANCE.EClass_eOperations, this);
-        this._eAllAttributes = new RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EClass_eAllAttributes, this);
-        this._eAllReferences = new RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EClass_eAllReferences, this);
-        this._eReferences = new RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EClass_eReferences, this);
-        this._eAttributes = new RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EClass_eAttributes, this);
-        this._eAllContainments = new RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EClass_eAllContainments, this);
-        this._eAllOperations = new RequiredMultiContainmentValueManager<EOperation>(ecoreBase.INSTANCE.EClass_eAllOperations, this);
-        this._eAllStructuralFeatures = new RequiredMultiContainmentValueManager<EStructuralFeature>(ecoreBase.INSTANCE.EClass_eAllStructuralFeatures, this);
-        this._eAllSuperTypes = new RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EClass_eAllSuperTypes, this);
-        this._eIDAttribute = new RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EClass_eIDAttribute, this);
-        this._eStructuralFeatures = new RequiredMultiContainmentValueManager<EStructuralFeature>(ecoreBase.INSTANCE.EClass_eStructuralFeatures, this);
-        this._eGenericSuperTypes = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EClass_eGenericSuperTypes, this);
-        this._eAllGenericSuperTypes = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EClass_eAllGenericSuperTypes, this);
+    moveEAllGenericSuperTypes(oldIndex: number, indexOffset: number) {
+        this._eAllGenericSuperTypes.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEAllGenericSuperTypes(oldIndex: number, indexOffset: number) {
+        this._eAllGenericSuperTypes.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._abstract = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EClass_abstract, this);
+        this._interface = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EClass_interface, this);
+        this._eSuperTypes = new $lwClassCore.RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EClass_eSuperTypes, this);
+        this._eOperations = new $lwClassCore.RequiredMultiContainmentValueManager<EOperation>(ecoreBase.INSTANCE.EClass_eOperations, this);
+        this._eAllAttributes = new $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EClass_eAllAttributes, this);
+        this._eAllReferences = new $lwClassCore.RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EClass_eAllReferences, this);
+        this._eReferences = new $lwClassCore.RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EClass_eReferences, this);
+        this._eAttributes = new $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EClass_eAttributes, this);
+        this._eAllContainments = new $lwClassCore.RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EClass_eAllContainments, this);
+        this._eAllOperations = new $lwClassCore.RequiredMultiContainmentValueManager<EOperation>(ecoreBase.INSTANCE.EClass_eAllOperations, this);
+        this._eAllStructuralFeatures = new $lwClassCore.RequiredMultiContainmentValueManager<EStructuralFeature>(ecoreBase.INSTANCE.EClass_eAllStructuralFeatures, this);
+        this._eAllSuperTypes = new $lwClassCore.RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EClass_eAllSuperTypes, this);
+        this._eIDAttribute = new $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EClass_eIDAttribute, this);
+        this._eStructuralFeatures = new $lwClassCore.RequiredMultiContainmentValueManager<EStructuralFeature>(ecoreBase.INSTANCE.EClass_eStructuralFeatures, this);
+        this._eGenericSuperTypes = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EClass_eGenericSuperTypes, this);
+        this._eAllGenericSuperTypes = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EClass_eAllGenericSuperTypes, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EClass_abstract.key: return this._abstract;
             case ecoreBase.INSTANCE.EClass_interface.key: return this._interface;
@@ -1627,7 +1678,7 @@ export class EClass extends EClassifier {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EClass_eSuperTypes.key: return this._eSuperTypes;
             case ecoreBase.INSTANCE.EClass_eOperations.key: return this._eOperations;
@@ -1649,11 +1700,11 @@ export class EClass extends EClassifier {
 }
 
 export class EDataType extends EClassifier {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EDataType {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EDataType {
         return new EDataType(ecoreBase.INSTANCE.EDataType, id, receiveDelta, parentInfo);
     }
 
-    private readonly _serializable: RequiredPropertyValueManager<boolean>;
+    private readonly _serializable: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get serializable(): boolean {
         return this._serializable.get();
     }
@@ -1661,12 +1712,12 @@ export class EDataType extends EClassifier {
         this._serializable.set(newValue);
     }
 
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
         super(classifier, id, receiveDelta, parentInfo);
-        this._serializable = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EDataType_serializable, this);
+        this._serializable = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EDataType_serializable, this);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         if (property.key === ecoreBase.INSTANCE.EDataType_serializable.key) {
             return this._serializable;
         }
@@ -1675,11 +1726,11 @@ export class EDataType extends EClassifier {
 }
 
 export class EEnum extends EDataType {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EEnum {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EEnum {
         return new EEnum(ecoreBase.INSTANCE.EEnum, id, receiveDelta, parentInfo);
     }
 
-    private readonly _eLiterals: RequiredMultiContainmentValueManager<EEnumLiteral>;
+    private readonly _eLiterals: $lwClassCore.RequiredMultiContainmentValueManager<EEnumLiteral>;
     get eLiterals(): EEnumLiteral[] {
         return this._eLiterals.get();
     }
@@ -1692,19 +1743,22 @@ export class EEnum extends EDataType {
     addELiteralsAtIndex(newValue: EEnumLiteral, index: number) {
         this._eLiterals.insertAtIndex(newValue, index);
     }
-    moveELiterals(oldIndex: number, newIndex: number) {
-        this._eLiterals.move(oldIndex, newIndex);
-    }
     replaceELiteralsAtIndex(movedChild: EEnumLiteral, newIndex: number) {
         this._eLiterals.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._eLiterals = new RequiredMultiContainmentValueManager<EEnumLiteral>(ecoreBase.INSTANCE.EEnum_eLiterals, this);
+    moveELiterals(oldIndex: number, indexOffset: number) {
+        this._eLiterals.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceELiterals(oldIndex: number, indexOffset: number) {
+        this._eLiterals.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._eLiterals = new $lwClassCore.RequiredMultiContainmentValueManager<EEnumLiteral>(ecoreBase.INSTANCE.EEnum_eLiterals, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EEnum_eLiterals.key) {
             return this._eLiterals;
         }
@@ -1713,11 +1767,11 @@ export class EEnum extends EDataType {
 }
 
 export class EEnumLiteral extends ENamedElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EEnumLiteral {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EEnumLiteral {
         return new EEnumLiteral(ecoreBase.INSTANCE.EEnumLiteral, id, receiveDelta, parentInfo);
     }
 
-    private readonly _value: RequiredPropertyValueManager<number>;
+    private readonly _value: $lwClassCore.RequiredPropertyValueManager<number>;
     get value(): number {
         return this._value.get();
     }
@@ -1725,7 +1779,7 @@ export class EEnumLiteral extends ENamedElement {
         this._value.set(newValue);
     }
 
-    private readonly _instance: RequiredPropertyValueManager<string>;
+    private readonly _instance: $lwClassCore.RequiredPropertyValueManager<string>;
     get instance(): string {
         return this._instance.get();
     }
@@ -1733,7 +1787,7 @@ export class EEnumLiteral extends ENamedElement {
         this._instance.set(newValue);
     }
 
-    private readonly _literal: RequiredPropertyValueManager<string>;
+    private readonly _literal: $lwClassCore.RequiredPropertyValueManager<string>;
     get literal(): string {
         return this._literal.get();
     }
@@ -1741,7 +1795,7 @@ export class EEnumLiteral extends ENamedElement {
         this._literal.set(newValue);
     }
 
-    private readonly _eEnum: RequiredMultiContainmentValueManager<EEnum>;
+    private readonly _eEnum: $lwClassCore.RequiredMultiContainmentValueManager<EEnum>;
     get eEnum(): EEnum[] {
         return this._eEnum.get();
     }
@@ -1754,22 +1808,25 @@ export class EEnumLiteral extends ENamedElement {
     addEEnumAtIndex(newValue: EEnum, index: number) {
         this._eEnum.insertAtIndex(newValue, index);
     }
-    moveEEnum(oldIndex: number, newIndex: number) {
-        this._eEnum.move(oldIndex, newIndex);
-    }
     replaceEEnumAtIndex(movedChild: EEnum, newIndex: number) {
         this._eEnum.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._value = new RequiredPropertyValueManager<number>(ecoreBase.INSTANCE.EEnumLiteral_value, this);
-        this._instance = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EEnumLiteral_instance, this);
-        this._literal = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EEnumLiteral_literal, this);
-        this._eEnum = new RequiredMultiContainmentValueManager<EEnum>(ecoreBase.INSTANCE.EEnumLiteral_eEnum, this);
+    moveEEnum(oldIndex: number, indexOffset: number) {
+        this._eEnum.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEEnum(oldIndex: number, indexOffset: number) {
+        this._eEnum.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._value = new $lwClassCore.RequiredPropertyValueManager<number>(ecoreBase.INSTANCE.EEnumLiteral_value, this);
+        this._instance = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EEnumLiteral_instance, this);
+        this._literal = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EEnumLiteral_literal, this);
+        this._eEnum = new $lwClassCore.RequiredMultiContainmentValueManager<EEnum>(ecoreBase.INSTANCE.EEnumLiteral_eEnum, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EEnumLiteral_value.key: return this._value;
             case ecoreBase.INSTANCE.EEnumLiteral_instance.key: return this._instance;
@@ -1778,7 +1835,7 @@ export class EEnumLiteral extends ENamedElement {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EEnumLiteral_eEnum.key) {
             return this._eEnum;
         }
@@ -1787,11 +1844,11 @@ export class EEnumLiteral extends ENamedElement {
 }
 
 export class EFactory extends EModelElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EFactory {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EFactory {
         return new EFactory(ecoreBase.INSTANCE.EFactory, id, receiveDelta, parentInfo);
     }
 
-    private readonly _ePackage: RequiredMultiContainmentValueManager<EPackage>;
+    private readonly _ePackage: $lwClassCore.RequiredMultiContainmentValueManager<EPackage>;
     get ePackage(): EPackage[] {
         return this._ePackage.get();
     }
@@ -1804,19 +1861,22 @@ export class EFactory extends EModelElement {
     addEPackageAtIndex(newValue: EPackage, index: number) {
         this._ePackage.insertAtIndex(newValue, index);
     }
-    moveEPackage(oldIndex: number, newIndex: number) {
-        this._ePackage.move(oldIndex, newIndex);
-    }
     replaceEPackageAtIndex(movedChild: EPackage, newIndex: number) {
         this._ePackage.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._ePackage = new RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EFactory_ePackage, this);
+    moveEPackage(oldIndex: number, indexOffset: number) {
+        this._ePackage.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEPackage(oldIndex: number, indexOffset: number) {
+        this._ePackage.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._ePackage = new $lwClassCore.RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EFactory_ePackage, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EFactory_ePackage.key) {
             return this._ePackage;
         }
@@ -1824,12 +1884,12 @@ export class EFactory extends EModelElement {
     }
 }
 
-export class EGenericType extends NodeBase {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EGenericType {
+export class EGenericType extends $lwClassCore.NodeBase {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EGenericType {
         return new EGenericType(ecoreBase.INSTANCE.EGenericType, id, receiveDelta, parentInfo);
     }
 
-    private readonly _eUpperBound: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eUpperBound: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eUpperBound(): EGenericType[] {
         return this._eUpperBound.get();
     }
@@ -1842,14 +1902,17 @@ export class EGenericType extends NodeBase {
     addEUpperBoundAtIndex(newValue: EGenericType, index: number) {
         this._eUpperBound.insertAtIndex(newValue, index);
     }
-    moveEUpperBound(oldIndex: number, newIndex: number) {
-        this._eUpperBound.move(oldIndex, newIndex);
-    }
     replaceEUpperBoundAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eUpperBound.replaceAtIndex(movedChild, newIndex);
     }
+    moveEUpperBound(oldIndex: number, indexOffset: number) {
+        this._eUpperBound.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEUpperBound(oldIndex: number, indexOffset: number) {
+        this._eUpperBound.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eTypeArguments: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eTypeArguments: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eTypeArguments(): EGenericType[] {
         return this._eTypeArguments.get();
     }
@@ -1862,14 +1925,17 @@ export class EGenericType extends NodeBase {
     addETypeArgumentsAtIndex(newValue: EGenericType, index: number) {
         this._eTypeArguments.insertAtIndex(newValue, index);
     }
-    moveETypeArguments(oldIndex: number, newIndex: number) {
-        this._eTypeArguments.move(oldIndex, newIndex);
-    }
     replaceETypeArgumentsAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eTypeArguments.replaceAtIndex(movedChild, newIndex);
     }
+    moveETypeArguments(oldIndex: number, indexOffset: number) {
+        this._eTypeArguments.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceETypeArguments(oldIndex: number, indexOffset: number) {
+        this._eTypeArguments.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eRawType: RequiredMultiContainmentValueManager<EClassifier>;
+    private readonly _eRawType: $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>;
     get eRawType(): EClassifier[] {
         return this._eRawType.get();
     }
@@ -1882,14 +1948,17 @@ export class EGenericType extends NodeBase {
     addERawTypeAtIndex(newValue: EClassifier, index: number) {
         this._eRawType.insertAtIndex(newValue, index);
     }
-    moveERawType(oldIndex: number, newIndex: number) {
-        this._eRawType.move(oldIndex, newIndex);
-    }
     replaceERawTypeAtIndex(movedChild: EClassifier, newIndex: number) {
         this._eRawType.replaceAtIndex(movedChild, newIndex);
     }
+    moveERawType(oldIndex: number, indexOffset: number) {
+        this._eRawType.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceERawType(oldIndex: number, indexOffset: number) {
+        this._eRawType.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eLowerBound: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eLowerBound: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eLowerBound(): EGenericType[] {
         return this._eLowerBound.get();
     }
@@ -1902,14 +1971,17 @@ export class EGenericType extends NodeBase {
     addELowerBoundAtIndex(newValue: EGenericType, index: number) {
         this._eLowerBound.insertAtIndex(newValue, index);
     }
-    moveELowerBound(oldIndex: number, newIndex: number) {
-        this._eLowerBound.move(oldIndex, newIndex);
-    }
     replaceELowerBoundAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eLowerBound.replaceAtIndex(movedChild, newIndex);
     }
+    moveELowerBound(oldIndex: number, indexOffset: number) {
+        this._eLowerBound.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceELowerBound(oldIndex: number, indexOffset: number) {
+        this._eLowerBound.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eTypeParameter: RequiredMultiContainmentValueManager<ETypeParameter>;
+    private readonly _eTypeParameter: $lwClassCore.RequiredMultiContainmentValueManager<ETypeParameter>;
     get eTypeParameter(): ETypeParameter[] {
         return this._eTypeParameter.get();
     }
@@ -1922,14 +1994,17 @@ export class EGenericType extends NodeBase {
     addETypeParameterAtIndex(newValue: ETypeParameter, index: number) {
         this._eTypeParameter.insertAtIndex(newValue, index);
     }
-    moveETypeParameter(oldIndex: number, newIndex: number) {
-        this._eTypeParameter.move(oldIndex, newIndex);
-    }
     replaceETypeParameterAtIndex(movedChild: ETypeParameter, newIndex: number) {
         this._eTypeParameter.replaceAtIndex(movedChild, newIndex);
     }
+    moveETypeParameter(oldIndex: number, indexOffset: number) {
+        this._eTypeParameter.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceETypeParameter(oldIndex: number, indexOffset: number) {
+        this._eTypeParameter.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eClassifier: RequiredMultiContainmentValueManager<EClassifier>;
+    private readonly _eClassifier: $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>;
     get eClassifier(): EClassifier[] {
         return this._eClassifier.get();
     }
@@ -1942,24 +2017,27 @@ export class EGenericType extends NodeBase {
     addEClassifierAtIndex(newValue: EClassifier, index: number) {
         this._eClassifier.insertAtIndex(newValue, index);
     }
-    moveEClassifier(oldIndex: number, newIndex: number) {
-        this._eClassifier.move(oldIndex, newIndex);
-    }
     replaceEClassifierAtIndex(movedChild: EClassifier, newIndex: number) {
         this._eClassifier.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._eUpperBound = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EGenericType_eUpperBound, this);
-        this._eTypeArguments = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EGenericType_eTypeArguments, this);
-        this._eRawType = new RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EGenericType_eRawType, this);
-        this._eLowerBound = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EGenericType_eLowerBound, this);
-        this._eTypeParameter = new RequiredMultiContainmentValueManager<ETypeParameter>(ecoreBase.INSTANCE.EGenericType_eTypeParameter, this);
-        this._eClassifier = new RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EGenericType_eClassifier, this);
+    moveEClassifier(oldIndex: number, indexOffset: number) {
+        this._eClassifier.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEClassifier(oldIndex: number, indexOffset: number) {
+        this._eClassifier.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._eUpperBound = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EGenericType_eUpperBound, this);
+        this._eTypeArguments = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EGenericType_eTypeArguments, this);
+        this._eRawType = new $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EGenericType_eRawType, this);
+        this._eLowerBound = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EGenericType_eLowerBound, this);
+        this._eTypeParameter = new $lwClassCore.RequiredMultiContainmentValueManager<ETypeParameter>(ecoreBase.INSTANCE.EGenericType_eTypeParameter, this);
+        this._eClassifier = new $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EGenericType_eClassifier, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EGenericType_eUpperBound.key: return this._eUpperBound;
             case ecoreBase.INSTANCE.EGenericType_eTypeArguments.key: return this._eTypeArguments;
@@ -1972,18 +2050,18 @@ export class EGenericType extends NodeBase {
     }
 }
 
-export class EObject extends NodeBase {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EObject {
+export class EObject extends $lwClassCore.NodeBase {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EObject {
         return new EObject(ecoreBase.INSTANCE.EObject, id, receiveDelta, parentInfo);
     }
 }
 
 export class EOperation extends ETypedElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EOperation {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EOperation {
         return new EOperation(ecoreBase.INSTANCE.EOperation, id, receiveDelta, parentInfo);
     }
 
-    private readonly _eContainingClass: RequiredMultiContainmentValueManager<EClass>;
+    private readonly _eContainingClass: $lwClassCore.RequiredMultiContainmentValueManager<EClass>;
     get eContainingClass(): EClass[] {
         return this._eContainingClass.get();
     }
@@ -1996,14 +2074,17 @@ export class EOperation extends ETypedElement {
     addEContainingClassAtIndex(newValue: EClass, index: number) {
         this._eContainingClass.insertAtIndex(newValue, index);
     }
-    moveEContainingClass(oldIndex: number, newIndex: number) {
-        this._eContainingClass.move(oldIndex, newIndex);
-    }
     replaceEContainingClassAtIndex(movedChild: EClass, newIndex: number) {
         this._eContainingClass.replaceAtIndex(movedChild, newIndex);
     }
+    moveEContainingClass(oldIndex: number, indexOffset: number) {
+        this._eContainingClass.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEContainingClass(oldIndex: number, indexOffset: number) {
+        this._eContainingClass.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eTypeParameters: RequiredMultiContainmentValueManager<ETypeParameter>;
+    private readonly _eTypeParameters: $lwClassCore.RequiredMultiContainmentValueManager<ETypeParameter>;
     get eTypeParameters(): ETypeParameter[] {
         return this._eTypeParameters.get();
     }
@@ -2016,14 +2097,17 @@ export class EOperation extends ETypedElement {
     addETypeParametersAtIndex(newValue: ETypeParameter, index: number) {
         this._eTypeParameters.insertAtIndex(newValue, index);
     }
-    moveETypeParameters(oldIndex: number, newIndex: number) {
-        this._eTypeParameters.move(oldIndex, newIndex);
-    }
     replaceETypeParametersAtIndex(movedChild: ETypeParameter, newIndex: number) {
         this._eTypeParameters.replaceAtIndex(movedChild, newIndex);
     }
+    moveETypeParameters(oldIndex: number, indexOffset: number) {
+        this._eTypeParameters.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceETypeParameters(oldIndex: number, indexOffset: number) {
+        this._eTypeParameters.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eParameters: RequiredMultiContainmentValueManager<EParameter>;
+    private readonly _eParameters: $lwClassCore.RequiredMultiContainmentValueManager<EParameter>;
     get eParameters(): EParameter[] {
         return this._eParameters.get();
     }
@@ -2036,14 +2120,17 @@ export class EOperation extends ETypedElement {
     addEParametersAtIndex(newValue: EParameter, index: number) {
         this._eParameters.insertAtIndex(newValue, index);
     }
-    moveEParameters(oldIndex: number, newIndex: number) {
-        this._eParameters.move(oldIndex, newIndex);
-    }
     replaceEParametersAtIndex(movedChild: EParameter, newIndex: number) {
         this._eParameters.replaceAtIndex(movedChild, newIndex);
     }
+    moveEParameters(oldIndex: number, indexOffset: number) {
+        this._eParameters.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEParameters(oldIndex: number, indexOffset: number) {
+        this._eParameters.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eExceptions: RequiredMultiContainmentValueManager<EClassifier>;
+    private readonly _eExceptions: $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>;
     get eExceptions(): EClassifier[] {
         return this._eExceptions.get();
     }
@@ -2056,14 +2143,17 @@ export class EOperation extends ETypedElement {
     addEExceptionsAtIndex(newValue: EClassifier, index: number) {
         this._eExceptions.insertAtIndex(newValue, index);
     }
-    moveEExceptions(oldIndex: number, newIndex: number) {
-        this._eExceptions.move(oldIndex, newIndex);
-    }
     replaceEExceptionsAtIndex(movedChild: EClassifier, newIndex: number) {
         this._eExceptions.replaceAtIndex(movedChild, newIndex);
     }
+    moveEExceptions(oldIndex: number, indexOffset: number) {
+        this._eExceptions.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEExceptions(oldIndex: number, indexOffset: number) {
+        this._eExceptions.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eGenericExceptions: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eGenericExceptions: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eGenericExceptions(): EGenericType[] {
         return this._eGenericExceptions.get();
     }
@@ -2076,23 +2166,26 @@ export class EOperation extends ETypedElement {
     addEGenericExceptionsAtIndex(newValue: EGenericType, index: number) {
         this._eGenericExceptions.insertAtIndex(newValue, index);
     }
-    moveEGenericExceptions(oldIndex: number, newIndex: number) {
-        this._eGenericExceptions.move(oldIndex, newIndex);
-    }
     replaceEGenericExceptionsAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eGenericExceptions.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._eContainingClass = new RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EOperation_eContainingClass, this);
-        this._eTypeParameters = new RequiredMultiContainmentValueManager<ETypeParameter>(ecoreBase.INSTANCE.EOperation_eTypeParameters, this);
-        this._eParameters = new RequiredMultiContainmentValueManager<EParameter>(ecoreBase.INSTANCE.EOperation_eParameters, this);
-        this._eExceptions = new RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EOperation_eExceptions, this);
-        this._eGenericExceptions = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EOperation_eGenericExceptions, this);
+    moveEGenericExceptions(oldIndex: number, indexOffset: number) {
+        this._eGenericExceptions.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEGenericExceptions(oldIndex: number, indexOffset: number) {
+        this._eGenericExceptions.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._eContainingClass = new $lwClassCore.RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EOperation_eContainingClass, this);
+        this._eTypeParameters = new $lwClassCore.RequiredMultiContainmentValueManager<ETypeParameter>(ecoreBase.INSTANCE.EOperation_eTypeParameters, this);
+        this._eParameters = new $lwClassCore.RequiredMultiContainmentValueManager<EParameter>(ecoreBase.INSTANCE.EOperation_eParameters, this);
+        this._eExceptions = new $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EOperation_eExceptions, this);
+        this._eGenericExceptions = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.EOperation_eGenericExceptions, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EOperation_eContainingClass.key: return this._eContainingClass;
             case ecoreBase.INSTANCE.EOperation_eTypeParameters.key: return this._eTypeParameters;
@@ -2105,11 +2198,11 @@ export class EOperation extends ETypedElement {
 }
 
 export class EPackage extends ENamedElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EPackage {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EPackage {
         return new EPackage(ecoreBase.INSTANCE.EPackage, id, receiveDelta, parentInfo);
     }
 
-    private readonly _nsURI: RequiredPropertyValueManager<string>;
+    private readonly _nsURI: $lwClassCore.RequiredPropertyValueManager<string>;
     get nsURI(): string {
         return this._nsURI.get();
     }
@@ -2117,7 +2210,7 @@ export class EPackage extends ENamedElement {
         this._nsURI.set(newValue);
     }
 
-    private readonly _nsPrefix: RequiredPropertyValueManager<string>;
+    private readonly _nsPrefix: $lwClassCore.RequiredPropertyValueManager<string>;
     get nsPrefix(): string {
         return this._nsPrefix.get();
     }
@@ -2125,7 +2218,7 @@ export class EPackage extends ENamedElement {
         this._nsPrefix.set(newValue);
     }
 
-    private readonly _eFactoryInstance: RequiredMultiContainmentValueManager<EFactory>;
+    private readonly _eFactoryInstance: $lwClassCore.RequiredMultiContainmentValueManager<EFactory>;
     get eFactoryInstance(): EFactory[] {
         return this._eFactoryInstance.get();
     }
@@ -2138,14 +2231,17 @@ export class EPackage extends ENamedElement {
     addEFactoryInstanceAtIndex(newValue: EFactory, index: number) {
         this._eFactoryInstance.insertAtIndex(newValue, index);
     }
-    moveEFactoryInstance(oldIndex: number, newIndex: number) {
-        this._eFactoryInstance.move(oldIndex, newIndex);
-    }
     replaceEFactoryInstanceAtIndex(movedChild: EFactory, newIndex: number) {
         this._eFactoryInstance.replaceAtIndex(movedChild, newIndex);
     }
+    moveEFactoryInstance(oldIndex: number, indexOffset: number) {
+        this._eFactoryInstance.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEFactoryInstance(oldIndex: number, indexOffset: number) {
+        this._eFactoryInstance.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eClassifiers: RequiredMultiContainmentValueManager<EClassifier>;
+    private readonly _eClassifiers: $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>;
     get eClassifiers(): EClassifier[] {
         return this._eClassifiers.get();
     }
@@ -2158,14 +2254,17 @@ export class EPackage extends ENamedElement {
     addEClassifiersAtIndex(newValue: EClassifier, index: number) {
         this._eClassifiers.insertAtIndex(newValue, index);
     }
-    moveEClassifiers(oldIndex: number, newIndex: number) {
-        this._eClassifiers.move(oldIndex, newIndex);
-    }
     replaceEClassifiersAtIndex(movedChild: EClassifier, newIndex: number) {
         this._eClassifiers.replaceAtIndex(movedChild, newIndex);
     }
+    moveEClassifiers(oldIndex: number, indexOffset: number) {
+        this._eClassifiers.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEClassifiers(oldIndex: number, indexOffset: number) {
+        this._eClassifiers.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eSubpackages: RequiredMultiContainmentValueManager<EPackage>;
+    private readonly _eSubpackages: $lwClassCore.RequiredMultiContainmentValueManager<EPackage>;
     get eSubpackages(): EPackage[] {
         return this._eSubpackages.get();
     }
@@ -2178,14 +2277,17 @@ export class EPackage extends ENamedElement {
     addESubpackagesAtIndex(newValue: EPackage, index: number) {
         this._eSubpackages.insertAtIndex(newValue, index);
     }
-    moveESubpackages(oldIndex: number, newIndex: number) {
-        this._eSubpackages.move(oldIndex, newIndex);
-    }
     replaceESubpackagesAtIndex(movedChild: EPackage, newIndex: number) {
         this._eSubpackages.replaceAtIndex(movedChild, newIndex);
     }
+    moveESubpackages(oldIndex: number, indexOffset: number) {
+        this._eSubpackages.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceESubpackages(oldIndex: number, indexOffset: number) {
+        this._eSubpackages.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eSuperPackage: RequiredMultiContainmentValueManager<EPackage>;
+    private readonly _eSuperPackage: $lwClassCore.RequiredMultiContainmentValueManager<EPackage>;
     get eSuperPackage(): EPackage[] {
         return this._eSuperPackage.get();
     }
@@ -2198,24 +2300,27 @@ export class EPackage extends ENamedElement {
     addESuperPackageAtIndex(newValue: EPackage, index: number) {
         this._eSuperPackage.insertAtIndex(newValue, index);
     }
-    moveESuperPackage(oldIndex: number, newIndex: number) {
-        this._eSuperPackage.move(oldIndex, newIndex);
-    }
     replaceESuperPackageAtIndex(movedChild: EPackage, newIndex: number) {
         this._eSuperPackage.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._nsURI = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EPackage_nsURI, this);
-        this._nsPrefix = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EPackage_nsPrefix, this);
-        this._eFactoryInstance = new RequiredMultiContainmentValueManager<EFactory>(ecoreBase.INSTANCE.EPackage_eFactoryInstance, this);
-        this._eClassifiers = new RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EPackage_eClassifiers, this);
-        this._eSubpackages = new RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EPackage_eSubpackages, this);
-        this._eSuperPackage = new RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EPackage_eSuperPackage, this);
+    moveESuperPackage(oldIndex: number, indexOffset: number) {
+        this._eSuperPackage.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceESuperPackage(oldIndex: number, indexOffset: number) {
+        this._eSuperPackage.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._nsURI = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EPackage_nsURI, this);
+        this._nsPrefix = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EPackage_nsPrefix, this);
+        this._eFactoryInstance = new $lwClassCore.RequiredMultiContainmentValueManager<EFactory>(ecoreBase.INSTANCE.EPackage_eFactoryInstance, this);
+        this._eClassifiers = new $lwClassCore.RequiredMultiContainmentValueManager<EClassifier>(ecoreBase.INSTANCE.EPackage_eClassifiers, this);
+        this._eSubpackages = new $lwClassCore.RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EPackage_eSubpackages, this);
+        this._eSuperPackage = new $lwClassCore.RequiredMultiContainmentValueManager<EPackage>(ecoreBase.INSTANCE.EPackage_eSuperPackage, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EPackage_nsURI.key: return this._nsURI;
             case ecoreBase.INSTANCE.EPackage_nsPrefix.key: return this._nsPrefix;
@@ -2223,7 +2328,7 @@ export class EPackage extends ENamedElement {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EPackage_eFactoryInstance.key: return this._eFactoryInstance;
             case ecoreBase.INSTANCE.EPackage_eClassifiers.key: return this._eClassifiers;
@@ -2235,11 +2340,11 @@ export class EPackage extends ENamedElement {
 }
 
 export class EParameter extends ETypedElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EParameter {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EParameter {
         return new EParameter(ecoreBase.INSTANCE.EParameter, id, receiveDelta, parentInfo);
     }
 
-    private readonly _eOperation: RequiredMultiContainmentValueManager<EOperation>;
+    private readonly _eOperation: $lwClassCore.RequiredMultiContainmentValueManager<EOperation>;
     get eOperation(): EOperation[] {
         return this._eOperation.get();
     }
@@ -2252,19 +2357,22 @@ export class EParameter extends ETypedElement {
     addEOperationAtIndex(newValue: EOperation, index: number) {
         this._eOperation.insertAtIndex(newValue, index);
     }
-    moveEOperation(oldIndex: number, newIndex: number) {
-        this._eOperation.move(oldIndex, newIndex);
-    }
     replaceEOperationAtIndex(movedChild: EOperation, newIndex: number) {
         this._eOperation.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._eOperation = new RequiredMultiContainmentValueManager<EOperation>(ecoreBase.INSTANCE.EParameter_eOperation, this);
+    moveEOperation(oldIndex: number, indexOffset: number) {
+        this._eOperation.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEOperation(oldIndex: number, indexOffset: number) {
+        this._eOperation.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._eOperation = new $lwClassCore.RequiredMultiContainmentValueManager<EOperation>(ecoreBase.INSTANCE.EParameter_eOperation, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.EParameter_eOperation.key) {
             return this._eOperation;
         }
@@ -2273,11 +2381,11 @@ export class EParameter extends ETypedElement {
 }
 
 export class EReference extends EStructuralFeature {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EReference {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EReference {
         return new EReference(ecoreBase.INSTANCE.EReference, id, receiveDelta, parentInfo);
     }
 
-    private readonly _ecorecontainment: RequiredPropertyValueManager<boolean>;
+    private readonly _ecorecontainment: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get ecorecontainment(): boolean {
         return this._ecorecontainment.get();
     }
@@ -2285,7 +2393,7 @@ export class EReference extends EStructuralFeature {
         this._ecorecontainment.set(newValue);
     }
 
-    private readonly _container: RequiredPropertyValueManager<boolean>;
+    private readonly _container: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get container(): boolean {
         return this._container.get();
     }
@@ -2293,7 +2401,7 @@ export class EReference extends EStructuralFeature {
         this._container.set(newValue);
     }
 
-    private readonly _resolveProxies: RequiredPropertyValueManager<boolean>;
+    private readonly _resolveProxies: $lwClassCore.RequiredPropertyValueManager<boolean>;
     get resolveProxies(): boolean {
         return this._resolveProxies.get();
     }
@@ -2301,7 +2409,7 @@ export class EReference extends EStructuralFeature {
         this._resolveProxies.set(newValue);
     }
 
-    private readonly _eOpposite: RequiredMultiContainmentValueManager<EReference>;
+    private readonly _eOpposite: $lwClassCore.RequiredMultiContainmentValueManager<EReference>;
     get eOpposite(): EReference[] {
         return this._eOpposite.get();
     }
@@ -2314,14 +2422,17 @@ export class EReference extends EStructuralFeature {
     addEOppositeAtIndex(newValue: EReference, index: number) {
         this._eOpposite.insertAtIndex(newValue, index);
     }
-    moveEOpposite(oldIndex: number, newIndex: number) {
-        this._eOpposite.move(oldIndex, newIndex);
-    }
     replaceEOppositeAtIndex(movedChild: EReference, newIndex: number) {
         this._eOpposite.replaceAtIndex(movedChild, newIndex);
     }
+    moveEOpposite(oldIndex: number, indexOffset: number) {
+        this._eOpposite.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEOpposite(oldIndex: number, indexOffset: number) {
+        this._eOpposite.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eReferenceType: RequiredMultiContainmentValueManager<EClass>;
+    private readonly _eReferenceType: $lwClassCore.RequiredMultiContainmentValueManager<EClass>;
     get eReferenceType(): EClass[] {
         return this._eReferenceType.get();
     }
@@ -2334,14 +2445,17 @@ export class EReference extends EStructuralFeature {
     addEReferenceTypeAtIndex(newValue: EClass, index: number) {
         this._eReferenceType.insertAtIndex(newValue, index);
     }
-    moveEReferenceType(oldIndex: number, newIndex: number) {
-        this._eReferenceType.move(oldIndex, newIndex);
-    }
     replaceEReferenceTypeAtIndex(movedChild: EClass, newIndex: number) {
         this._eReferenceType.replaceAtIndex(movedChild, newIndex);
     }
+    moveEReferenceType(oldIndex: number, indexOffset: number) {
+        this._eReferenceType.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEReferenceType(oldIndex: number, indexOffset: number) {
+        this._eReferenceType.moveAndReplace(oldIndex, indexOffset);
+    }
 
-    private readonly _eKeys: RequiredMultiContainmentValueManager<EAttribute>;
+    private readonly _eKeys: $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>;
     get eKeys(): EAttribute[] {
         return this._eKeys.get();
     }
@@ -2354,24 +2468,27 @@ export class EReference extends EStructuralFeature {
     addEKeysAtIndex(newValue: EAttribute, index: number) {
         this._eKeys.insertAtIndex(newValue, index);
     }
-    moveEKeys(oldIndex: number, newIndex: number) {
-        this._eKeys.move(oldIndex, newIndex);
-    }
     replaceEKeysAtIndex(movedChild: EAttribute, newIndex: number) {
         this._eKeys.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._ecorecontainment = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EReference_ecorecontainment, this);
-        this._container = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EReference_container, this);
-        this._resolveProxies = new RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EReference_resolveProxies, this);
-        this._eOpposite = new RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EReference_eOpposite, this);
-        this._eReferenceType = new RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EReference_eReferenceType, this);
-        this._eKeys = new RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EReference_eKeys, this);
+    moveEKeys(oldIndex: number, indexOffset: number) {
+        this._eKeys.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEKeys(oldIndex: number, indexOffset: number) {
+        this._eKeys.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._ecorecontainment = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EReference_ecorecontainment, this);
+        this._container = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EReference_container, this);
+        this._resolveProxies = new $lwClassCore.RequiredPropertyValueManager<boolean>(ecoreBase.INSTANCE.EReference_resolveProxies, this);
+        this._eOpposite = new $lwClassCore.RequiredMultiContainmentValueManager<EReference>(ecoreBase.INSTANCE.EReference_eOpposite, this);
+        this._eReferenceType = new $lwClassCore.RequiredMultiContainmentValueManager<EClass>(ecoreBase.INSTANCE.EReference_eReferenceType, this);
+        this._eKeys = new $lwClassCore.RequiredMultiContainmentValueManager<EAttribute>(ecoreBase.INSTANCE.EReference_eKeys, this);
+    }
+
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EReference_ecorecontainment.key: return this._ecorecontainment;
             case ecoreBase.INSTANCE.EReference_container.key: return this._container;
@@ -2380,7 +2497,7 @@ export class EReference extends EStructuralFeature {
         }
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         switch (containment.key) {
             case ecoreBase.INSTANCE.EReference_eOpposite.key: return this._eOpposite;
             case ecoreBase.INSTANCE.EReference_eReferenceType.key: return this._eReferenceType;
@@ -2390,12 +2507,12 @@ export class EReference extends EStructuralFeature {
     }
 }
 
-export class EStringToStringMapEntry extends NodeBase {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): EStringToStringMapEntry {
+export class EStringToStringMapEntry extends $lwClassCore.NodeBase {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): EStringToStringMapEntry {
         return new EStringToStringMapEntry(ecoreBase.INSTANCE.EStringToStringMapEntry, id, receiveDelta, parentInfo);
     }
 
-    private readonly _key: RequiredPropertyValueManager<string>;
+    private readonly _key: $lwClassCore.RequiredPropertyValueManager<string>;
     get key(): string {
         return this._key.get();
     }
@@ -2403,7 +2520,7 @@ export class EStringToStringMapEntry extends NodeBase {
         this._key.set(newValue);
     }
 
-    private readonly _value: RequiredPropertyValueManager<string>;
+    private readonly _value: $lwClassCore.RequiredPropertyValueManager<string>;
     get value(): string {
         return this._value.get();
     }
@@ -2411,13 +2528,13 @@ export class EStringToStringMapEntry extends NodeBase {
         this._value.set(newValue);
     }
 
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
         super(classifier, id, receiveDelta, parentInfo);
-        this._key = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStringToStringMapEntry_key, this);
-        this._value = new RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStringToStringMapEntry_value, this);
+        this._key = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStringToStringMapEntry_key, this);
+        this._value = new $lwClassCore.RequiredPropertyValueManager<string>(ecoreBase.INSTANCE.EStringToStringMapEntry_value, this);
     }
 
-    getPropertyValueManager(property: Property): PropertyValueManager<unknown> {
+    override getPropertyValueManager(property: $lwCore.Property): $lwClassCore.PropertyValueManager<unknown> {
         switch (property.key) {
             case ecoreBase.INSTANCE.EStringToStringMapEntry_key.key: return this._key;
             case ecoreBase.INSTANCE.EStringToStringMapEntry_value.key: return this._value;
@@ -2427,11 +2544,11 @@ export class EStringToStringMapEntry extends NodeBase {
 }
 
 export class ETypeParameter extends ENamedElement {
-    static create(id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage): ETypeParameter {
+    static create(id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage): ETypeParameter {
         return new ETypeParameter(ecoreBase.INSTANCE.ETypeParameter, id, receiveDelta, parentInfo);
     }
 
-    private readonly _eBounds: RequiredMultiContainmentValueManager<EGenericType>;
+    private readonly _eBounds: $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>;
     get eBounds(): EGenericType[] {
         return this._eBounds.get();
     }
@@ -2444,19 +2561,22 @@ export class ETypeParameter extends ENamedElement {
     addEBoundsAtIndex(newValue: EGenericType, index: number) {
         this._eBounds.insertAtIndex(newValue, index);
     }
-    moveEBounds(oldIndex: number, newIndex: number) {
-        this._eBounds.move(oldIndex, newIndex);
-    }
     replaceEBoundsAtIndex(movedChild: EGenericType, newIndex: number) {
         this._eBounds.replaceAtIndex(movedChild, newIndex);
     }
-
-    public constructor(classifier: Classifier, id: LionWebId, receiveDelta?: DeltaReceiver, parentInfo?: Parentage) {
-        super(classifier, id, receiveDelta, parentInfo);
-        this._eBounds = new RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.ETypeParameter_eBounds, this);
+    moveEBounds(oldIndex: number, indexOffset: number) {
+        this._eBounds.move(oldIndex, indexOffset);
+    }
+    moveAndReplaceEBounds(oldIndex: number, indexOffset: number) {
+        this._eBounds.moveAndReplace(oldIndex, indexOffset);
     }
 
-    getContainmentValueManager(containment: Containment): ContainmentValueManager<INodeBase> {
+    public constructor(classifier: $lwCore.Classifier, id: $lwJson.LionWebId, receiveDelta?: $lwClassCore.DeltaReceiver, parentInfo?: $lwClassCore.Parentage) {
+        super(classifier, id, receiveDelta, parentInfo);
+        this._eBounds = new $lwClassCore.RequiredMultiContainmentValueManager<EGenericType>(ecoreBase.INSTANCE.ETypeParameter_eBounds, this);
+    }
+
+    override getContainmentValueManager(containment: $lwCore.Containment): $lwClassCore.ContainmentValueManager<$lwClassCore.INodeBase> {
         if (containment.key === ecoreBase.INSTANCE.ETypeParameter_eBounds.key) {
             return this._eBounds;
         }

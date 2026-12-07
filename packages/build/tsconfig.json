@@ -5,6 +5,7 @@
     "declarationMap": false,
     "sourceMap": false,
     "rootDir": "src",
-    "outDir": "dist/"
+    "outDir": "dist/",
+    "types": ["node"]
   }
 }
